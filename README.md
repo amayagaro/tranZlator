@@ -1,14 +1,16 @@
 <div align="center">
 
-# SameVibe
+# Tranzlator
 
 **Translate the vibe, not just the words.**
 
 A slang-aware translator for international students who text in French, English and Chinese.
 
-[![Live demo](https://img.shields.io/badge/demo-live-0a6fe8?style=flat-square)](https://amayagaro.github.io/SameVibe-translator/)
+<sub>Formerly SameVibe, hence the repository name.</sub>
+
+[![Live demo](https://img.shields.io/badge/demo-live-7c3aed?style=flat-square)](https://amayagaro.github.io/SameVibe-translator/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-1c1c1f?style=flat-square)](LICENSE)
-[![Tests](https://img.shields.io/badge/tests-49%20passing-1f9d55?style=flat-square)](docs/testing.md)
+[![Tests](https://img.shields.io/badge/tests-55%20passing-1f9d55?style=flat-square)](docs/testing.md)
 ![Vanilla JS](https://img.shields.io/badge/vanilla-JavaScript-f7df1e?style=flat-square&logo=javascript&logoColor=black)
 ![Cloudflare Workers AI](https://img.shields.io/badge/Cloudflare-Workers%20AI-f38020?style=flat-square&logo=cloudflare&logoColor=white)
 ![Running cost](https://img.shields.io/badge/running%20cost-%240-1f9d55?style=flat-square)
@@ -19,7 +21,7 @@ A slang-aware translator for international students who text in French, English 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshot-dark.png">
-  <img src="docs/screenshot-light.png" alt="SameVibe translating a Chinese slang message into English, with each slang term decoded" width="820">
+  <img src="docs/screenshot-light.png" alt="Tranzlator translating a Chinese slang message into English, with each slang term decoded" width="820">
 </picture>
 
 </div>
@@ -34,7 +36,7 @@ On an international campus, daily life happens in group chats, and group chats a
 | `J'ai la dalle` | *I have the slab* | **I'm starving** |
 | `111` in a WeChat group | *One hundred eleven* | **OK, got it** |
 
-SameVibe translates the **intent and the tone**, explains each slang term, and helps students reply in the right register. It runs entirely on free tiers, needs no account and no install, and keeps personal data on the device.
+Tranzlator translates the **intent and the tone**, explains each slang term, teaches where it is safe to use, and helps students reply in the right register. It runs entirely on free tiers, needs no account and no install, and keeps personal data on the device.
 
 ## Features
 
@@ -42,11 +44,17 @@ SameVibe translates the **intent and the tone**, explains each slang term, and h
 - Three modes: **Same Vibe** (slang becomes equivalent slang), **Neutral** (clear standard language), **Explain** (what the sender really means).
 - French, English and Chinese in any direction, with automatic language detection and pinyin on every Chinese output.
 - Instant, offline answers for known terms such as `520`, `111` or `mdr`, from a curated 68-entry glossary.
+- **Paste & translate** in one tap; pasting into an empty box translates at once. Share links such as `?text=111&to=fr` open the page and translate.
 
 **Understand**
 - Each slang term highlighted and colour-linked to its equivalent, with its literal and real meaning.
 - A tone meter (formal to slang), who the wording suits and who could take it badly.
+- An **irony note** when the sender does not mean it literally (`nsdd`, `绝绝子`, *"great, another all-nighter"*).
 - A tag on every answer that says how it was produced (*Quick*, *Full analysis*, *Double-checked*, *Instant*) and why.
+
+**Learn**
+- For each slang term: when to use it, and **where it fits** (friends, group chats, new people, professors and work).
+- **Learn in context**: example messages that use the term, and a one-question quiz on whether you could send it.
 
 **Reply**
 - Alternative wordings and three suggested replies in the other person's language; one tap copies a reply for WeChat.
@@ -54,7 +62,8 @@ SameVibe translates the **intent and the tone**, explains each slang term, and h
 **Privacy and comfort**
 - Phone numbers, emails, links, @names and WeChat IDs are masked before anything is sent, then restored on screen.
 - History and phrasebook stored in the browser only; settings remembered between visits.
-- Trilingual interface (EN / FR / 中文), light and dark themes, keyboard shortcuts, mobile first.
+- Trilingual interface (EN / FR / 中文), keyboard shortcuts, mobile first.
+- A theme per target language (violet pop for English, bleu-blanc-rouge for French, vermilion and gold for Chinese), light and dark, with animations that switch off when the system asks for reduced motion.
 
 ## How it works
 
@@ -74,7 +83,7 @@ The page is a single static file. Before calling the AI, it answers what it can 
 | Neurons used, 5 users sending the same messages | 942 | **194 (−79 %)** |
 | Neurons used, 5 users sending different messages | 945 | **845 (−11 %)** |
 
-Full design, rationale and measurements: [docs/workflow-design.md](docs/workflow-design.md).
+These measurements were taken before the final prompt added irony, usage, fit and examples, so full answers are now somewhat longer; the routing gains still apply. Full design, rationale and measurements: [docs/workflow-design.md](docs/workflow-design.md).
 
 ### Tech stack
 
@@ -134,7 +143,7 @@ RATE_PER_MIN=100 node tests/server.mjs 8808 8807 0.2 &
 node tests/run.mjs
 ```
 
-**49 automated checks** cover routing, masking (no personal detail in any request body), error states, history, remembered settings, keyboard shortcuts, the three interface languages, the 375 px layout and data saved by earlier versions. The manual test campaign on the live site and its fixes are in [docs/testing.md](docs/testing.md).
+**55 automated checks** cover routing, masking (no personal detail in any request body), irony, where-it-fits and learn-in-context rendering, share links, language themes, error states, history, remembered settings, keyboard shortcuts, the three interface languages, the 375 px layout and data saved by earlier versions. The manual test campaign on the live site and its fixes are in [docs/testing.md](docs/testing.md).
 
 ## Privacy
 
@@ -157,11 +166,11 @@ Details: [docs/architecture.md](docs/architecture.md#privacy).
 
 ```
 .
-├── index.html            # The web app: UI, i18n, glossary, router, masking, rendering
+├── index.html            # The web app: UI, i18n, glossary, router, masking, rendering, themes
 ├── worker.js             # Cloudflare Worker: proxy, shared cache, rate limit, logs
 ├── tests/
 │   ├── server.mjs        # Local server: the page + the Worker with a simulated model
-│   └── run.mjs           # 49 automated browser checks
+│   └── run.mjs           # 55 automated browser checks
 ├── docs/                 # Architecture, workflow design, testing, screenshots
 ├── LICENSE
 └── README.md
@@ -174,10 +183,12 @@ Details: [docs/architecture.md](docs/architecture.md#privacy).
 - [x] Free hosting with streaming
 - [x] Routing, shared cache, review of hard cases, rate limit, request logs
 - [x] Personal data masking, error states, remembered settings
+- [x] Irony detection, where-it-fits ratings, learn in context with a quiz
+- [x] Paste & translate, share links, a theme per language
 - [ ] Native-speaker review of every glossary entry
 - [ ] Grow the glossary to 150-300 entries from Wiktionary
 - [ ] Use the previous message as automatic context (`111` after `收到请扣1`)
-- [ ] Tune the routing rules on a week of real logs
+- [ ] Re-measure latency and neurons with the final prompt, then tune the routing rules on a week of real logs
 - [ ] Hosting reachable from mainland China without a VPN
 
 ## Known limitations

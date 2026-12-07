@@ -5,7 +5,7 @@
 
 > Feedback we received: *"consider applying AI workflow design patterns such as routing, parallelization or reflection to balance translation quality, costs and latency (especially when several users are online at once)."*
 
-Our priorities, in order: **latency** (students read a message and want to answer now), **cost** (one free allowance of 10,000 neurons a day for everyone), then **quality**. Most messages are short and easy; a few are hard. So SameVibe uses **routing** as its backbone, and **reflection only on hard cases**.
+Our priorities, in order: **latency** (students read a message and want to answer now), **cost** (one free allowance of 10,000 neurons a day for everyone), then **quality**. Most messages are short and easy; a few are hard. So Tranzlator uses **routing** as its backbone, and **reflection only on hard cases**.
 
 ```mermaid
 flowchart TD
@@ -27,7 +27,7 @@ flowchart TD
 
 ## Why routing, and not parallelization or reflection everywhere
 
-SameVibe's traffic is uneven: most messages are short and easy, a few are hard. **Routing** fits that shape: plain rules in the page, which cost no time and no tokens, send each message down the cheapest path that is still good enough (the glossary, the shared cache, a short *quick* prompt, or the full analysis). **Parallelization** would run several model calls per message; it only helps when one call is very long, and it multiplies calls and neurons, so with several users on one free quota it would reach the daily limit and the provider's rate limits sooner. **Reflection on every message** would roughly double the calls and add a second wait. Reflection is therefore one branch of the router, used only on hard cases, and it runs after the draft is already on screen.
+Tranzlator's traffic is uneven: most messages are short and easy, a few are hard. **Routing** fits that shape: plain rules in the page, which cost no time and no tokens, send each message down the cheapest path that is still good enough (the glossary, the shared cache, a short *quick* prompt, or the full analysis). **Parallelization** would run several model calls per message; it only helps when one call is very long, and it multiplies calls and neurons, so with several users on one free quota it would reach the daily limit and the provider's rate limits sooner. **Reflection on every message** would roughly double the calls and add a second wait. Reflection is therefore one branch of the router, used only on hard cases, and it runs after the draft is already on screen.
 
 ## The four tiers
 
@@ -47,6 +47,8 @@ Design choices:
 - **Clear limits instead of silent degradation.** When the daily allowance is used up, the page says so and gives the reset time; glossary terms and cached messages keep working.
 
 ## Before and after
+
+> These figures were measured before the final prompt added irony, usage, fit ratings and examples to each answer. Full answers are now longer, so absolute times and neurons are higher; the routing and caching gains still apply. Re-measuring on the live Worker logs is on the roadmap.
 
 Measured on the real page and the real Worker code in headless Chromium, with a **simulated model** (first token after 0.45 s, then 50 tokens/s, 120 ms network). The model speed is an assumption, so read the ratios rather than the seconds. "Answer" is the time until the full answer is on screen; the first words appear after ≈ 0.9 s in both versions thanks to streaming.
 

@@ -62,7 +62,7 @@ await p.click("#tabRecent");
 // --- first visit shows the example; branding and mode help
 check("first visit shows the welcome example", (await p.textContent("#exTag")).length > 0 && (await p.inputValue("#srcText")).length > 0);
 const body = await visibleText(p);
-check("brand is SameVibe", (await p.title()).startsWith("SameVibe") && (await p.textContent(".brand")).trim() === "SameVibe" && !/SameVibe/.test(await p.textContent("#modeSeg")));
+check("brand is Tranzlator", (await p.title()).startsWith("Tranzlator") && (await p.textContent(".brand")).replace(/\s/g, "") === "TranZlator" && !/Tranzlator/.test(await p.textContent("#modeSeg")));
 check("mode help shows an example", /Example: mdr → lol/.test(await p.textContent("#modeDesc")), await p.textContent("#modeDesc"));
 await p.click('[data-mode="neutral"]');
 check("mode help follows the mode", /that's funny/.test(await p.textContent("#modeDesc")));
@@ -72,6 +72,15 @@ let r = await tr(p, { text: "tkt jsp" });
 check("routing unchanged: tkt jsp → Quick", r.tag === "Quick", r.tag);
 r = await tr(p, { text: "nsdd，但是这个方案真的不行" });
 check("routing unchanged: nsdd → review and correction", r.tag === "Corrected", r.tag);
+check("irony note shown for an ironic message", /Ironic:\s*They actually disagree/.test(await p.textContent("#outBody")), await p.textContent("#outBody"));
+check("'Where it fits' chips on each slang term", (await p.locator("#slangList .ctxfit").count()) === 4);
+await p.locator("#slangList details.learn summary").first().click();
+check("'Learn in context' shows an example message", (await p.textContent("#slangList .learn-body")).includes("mdr trop drôle"));
+await p.locator('#slangList [data-quiz="0|no"]').click();
+check("quiz answer: 'Better not' for a professor is right", /Right!/.test(await p.textContent("#slangList .quiz-res")), await p.textContent("#slangList .quiz-res"));
+await p.goto(PAGE + "?text=111&to=fr"); await p.waitForTimeout(400);
+check("share link ?text=111&to=fr translates at once and cleans the address", (await p.textContent("#exTag")) === "Instant · glossary" && !p.url().includes("text="));
+check("theme follows the target language", (await p.evaluate(() => document.documentElement.dataset.vibe)) === "fr");
 
 // --- one Reply block; tapping a reply copies it with the WeChat toast; pinyin shown
 check("a single reply block", (await p.locator("#replyBox").count()) === 1 && (await p.locator("text=Suggest replies").count()) === 1);

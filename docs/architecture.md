@@ -46,6 +46,7 @@ message ──► validate ──► glossary term or already answered? ──ye
   "translation": "string",
   "pinyin": "string",            // tone marks, Chinese targets only
   "explanation": "string",       // 1-2 sentences, 3-5 in Explain mode
+  "irony": "string",             // what an ironic sender really means, or ""
   "register": 1,                 // 1 formal ... 5 heavy slang
   "tone_label": "string",
   "good_for": "string",
@@ -53,13 +54,17 @@ message ──► validate ──► glossary term or already answered? ──ye
   "slang": [{
     "term": "", "reading": "", "literal": "", "meaning": "",
     "equivalent": "", "equivalent_reading": "", "tag": "",
+    "use": "",                   // when to use the term and when to avoid it
+    "fit": { "friends": "ok", "group": "ok", "new": "careful", "work": "avoid" },
+    "fit_why": "",               // why it is risky where it is not "ok"
+    "examples": [{ "situation": "", "text": "", "meaning": "" }],
     "uncertain": false           // shown as an "Unsure" tag
   }],
   "alternatives": [{ "text": "", "pinyin": "", "label": "" }]
 }
 ```
 
-Explanations and labels are returned in the user's interface language.
+Explanations and labels are returned in the user's interface language. The quick tier returns a smaller subset (up to 3 slang items, with `use` and `fit` but no examples or alternatives).
 
 </details>
 
@@ -73,6 +78,10 @@ Explanations and labels are returned in the user's interface language.
 | Never translate slang word for word in Same Vibe mode | Core promise of the product |
 | **A run of digits is never laughter unless the glossary says so** | Fixes the original bug where `111` ("OK") became *mdr mdr mdr*. Models over-generalise from `233` and `哈哈` |
 | Unknown slang is kept as is and flagged `uncertain` | Prevents invented meanings |
+| Keep standard words standard: no slang or abbreviation unless the original has one | Fixes `c'est grave` (serious) turning into `fr` |
+| Placeholders such as `[phone 1]` are copied unchanged | Lets the page put hidden personal details back |
+| Irony goes in `irony`, and the translation keeps the irony | `nsdd` or `绝绝子` said sarcastically are not read literally |
+| `fit` rates where each term is appropriate (friends, group chats, new people, work) | Powers the *Where it fits* chips and the quiz |
 
 </details>
 
@@ -95,7 +104,7 @@ Entries were cross-checked against Wiktionary (*Chinese internet slang*), the CH
 |:--|:--|
 | **Credentials** | Model access lives in the Worker (binding or secret), never in the page |
 | **Origin allowlist** | Only `ALLOWED_ORIGIN` is served; other origins get `403` |
-| **Prompt allowlist** | Prompts must start with one of the site's three templates (translation, review, replies) and stay under 12,000 characters, so the Worker is not an open AI endpoint |
+| **Prompt allowlist** | Prompts must start with one of the site's three templates (translation, review, replies) and stay under 12,000 characters, so the Worker is not an open AI endpoint. The templates still start with *"You are the translation engine of SameVibe"* (the project's former name): renaming them in the page alone would make the Worker refuse every request |
 | **Output budget per tier** | `quick` 700 tokens · `full` 2,500 · `check` 900 · `replies` 900. The tier comes from the prompt itself; the page can only ask for the smaller `quick` budget |
 | **Shared cache** | Key: SHA-256 of model + tier + prompt, in KV for 7 days. Only complete, valid JSON answers are stored, and only for prompts with no context. Hits skip the rate limit and the quota |
 | **Per-user rate limit** | 12 model calls per minute per browser (`RATE_PER_MIN`), 120 per IP so that a class on one campus Wi-Fi is not blocked. Review calls and cache hits are not counted |
@@ -133,7 +142,7 @@ Masking is on by default and can be turned off under *Add context*. It does not 
 
 ## Free-tier budget
 
-| Resource | Free allowance | SameVibe usage |
+| Resource | Free allowance | Tranzlator usage |
 |:--|:--|:--|
 | GitHub Pages | Free for public repositories | One static file |
 | Cloudflare Workers | 100,000 requests / day | One request per AI translation, plus one per review |
@@ -142,4 +151,4 @@ Masking is on by default and can be turned off under *Add context*. It does not 
 | Workers Logs | 200,000 log events / day | Two per request |
 | Glossary and cache answers | Unlimited | No AI call |
 
-At the expected 50 translations a day, SameVibe uses about 6 % of the daily neurons. The real risk is a spike, such as the whole class trying the same examples during the demo: that is what the shared cache absorbs.
+At the expected 50 translations a day, Tranzlator uses about 6 % of the daily neurons. The real risk is a spike, such as the whole class trying the same examples during the demo: that is what the shared cache absorbs.
