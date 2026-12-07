@@ -38,6 +38,11 @@ function answerFor(prompt) {
   if (/drop/.test(msg)) tr = tr.replace(/\[(phone|email|link|mention|wechat) \d+\]/g, "").replace(/\s+/g, " ");
   const o = { detected_language: "fr", translation: tr, pinyin: "", explanation: "fake meaning ".repeat(quick ? 5 : 15).trim(), register: 4, tone_label: "Casual",
     slang: [{ term: "mdr", reading: "", meaning: "laughing", equivalent: "lol", uncertain: false }] };
+  // The final prompt also asks for usage, fit, examples and irony.
+  o.slang[0].use = "With friends, never in an email";
+  o.slang[0].fit = { friends: "ok", group: "ok", new: "careful", work: "avoid" };
+  o.irony = /nsdd/.test(msg) ? "They actually disagree" : "";
+  if (!quick) o.slang[0].examples = [{ situation: "Group chat", text: "mdr trop drôle", meaning: "lol so funny" }];
   if (!quick) Object.assign(o, { good_for: "Friends", careful_with: "", alternatives: [{ text: "Alt: " + msg, pinyin: "", label: "Softer" }, { text: "Alt 2", pinyin: "", label: "Formal" }] });
   return { kind: quick ? "quick" : "full", text: JSON.stringify(o) };
 }
@@ -92,4 +97,4 @@ http.createServer(async (req, res) => {
 const page = () => fs.readFileSync(path.join(ROOT, "index.html"), "utf8")
   .replace(/<meta name="samevibe-api" content="[^"]*">/, `<meta name="samevibe-api" content="http://localhost:${apiPort}">`);
 http.createServer((req, res) => { res.setHeader("content-type", "text/html; charset=utf-8"); res.end(page()); }).listen(Number(pagePort));
-log0(`SameVibe test server: page http://localhost:${pagePort}, Worker http://localhost:${apiPort}, time scale ${SCALE}`);
+log0(`Tranzlator test server: page http://localhost:${pagePort}, Worker http://localhost:${apiPort}, time scale ${SCALE}`);
