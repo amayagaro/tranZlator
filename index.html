@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SameVibe Slang Translator</title>
+<title>Tranzlator — Slang Translator</title>
+<meta name="theme-color" content="#7c3aed">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Cdefs%3E%3ClinearGradient id=%27g%27 x1=%270%27 y1=%270%27 x2=%271%27 y2=%271%27%3E%3Cstop offset=%270%27 stop-color=%27%237c3aed%27/%3E%3Cstop offset=%271%27 stop-color=%27%23ec4899%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27url(%23g)%27/%3E%3Ctext x=%2732%27 y=%2748%27 font-family=%27Arial Black,Arial%27 font-weight=%27900%27 font-size=%2744%27 text-anchor=%27middle%27 fill=%27white%27%3EZ%3C/text%3E%3C/svg%3E">
 <!-- Address of your Cloudflare Worker (worker.js), without a slash at the end -->
 <meta name="samevibe-api" content="https://samevibetranslator.garoamaya.workers.dev">
 <style>
@@ -43,8 +45,8 @@
 }
 
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;background:transparent;color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p,ul,ol{margin:0}
 ul,ol{padding:0;list-style:none}
 button,select,textarea{font:inherit;color:inherit}
@@ -123,6 +125,15 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(36px,7.4vw,68px);l
 .icon.on svg{fill:currentColor}
 mark.hl{--c:var(--c1);background:color-mix(in srgb, var(--c) 20%, transparent);box-shadow:inset 0 -2px 0 var(--c);color:inherit;border-radius:4px;padding:1px 3px;margin:0 -1px}
 mark.c2{--c:var(--c2)} mark.c3{--c:var(--c3)} mark.c4{--c:var(--c4)} mark.c5{--c:var(--c5)}
+/* Round 1 feedback: irony warning (U3), "when to use it" per slang term (U2), paste and translate (U1) */
+.irony{font-size:15px;line-height:1.45;padding:9px 12px;border-radius:12px;background:color-mix(in srgb,var(--warn) 13%,transparent);border:1px solid color-mix(in srgb,var(--warn) 35%,transparent)}
+.irony b{color:var(--warn);font-weight:700;margin-right:6px}
+.sl-use{font-size:14px;color:var(--muted);margin-top:4px}
+.sl-use b{font-weight:600;color:var(--ink)}
+.tagx.paste{background:var(--accent);color:var(--accent-ink);padding:5px 12px;font-size:13px}
+.tagx.paste:hover{filter:brightness(1.07);background:var(--accent)}
+#detected,#count{white-space:nowrap}
+.pane.in .pane-foot{flex-wrap:wrap;row-gap:4px}
 
 details.ctx{border-top:1px solid var(--line);padding-top:12px}
 details.ctx summary{cursor:pointer;font-size:15px;font-weight:500;list-style:none;display:flex;align-items:center;gap:8px}
@@ -270,17 +281,138 @@ footer p{max-width:70ch}
 
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;max-width:calc(100% - 32px);text-align:center;z-index:50;box-shadow:var(--shadow)}
 #translator,#library,#slang,#how{scroll-margin-top:68px}
+/* ===================== Tranzlator: one vibrant theme per language ===================== */
+@property --accent{syntax:"<color>";inherits:true;initial-value:#7c3aed}
+@property --accent2{syntax:"<color>";inherits:true;initial-value:#ec4899}
+@property --accent3{syntax:"<color>";inherits:true;initial-value:#06b6d4}
+@property --bg{syntax:"<color>";inherits:true;initial-value:#faf7ff}
+:root{--accent2:#ec4899;--accent3:#06b6d4;--grad:linear-gradient(120deg,var(--accent),var(--accent2) 60%,var(--accent3));
+  transition:--accent .7s ease,--accent2 .7s ease,--accent3 .7s ease,--bg .7s ease}
+/* English: electric violet, pink and cyan, Gen Z pop */
+:root[data-vibe="en"]{--bg:#faf7ff;--accent:#7c3aed;--accent2:#ec4899;--accent3:#06b6d4;--accent-ink:#ffffff}
+/* Français: bleu, blanc, rouge, a striped "marinière" background */
+:root[data-vibe="fr"]{--bg:#f5f7ff;--accent:#2346d8;--accent2:#ef3b4d;--accent3:#7aa7ff;--accent-ink:#ffffff}
+/* 中文: vermilion red and gold, a 回 lattice pattern */
+:root[data-vibe="zh"]{--bg:#fff6ec;--accent:#d7192d;--accent2:#f2a900;--accent3:#ff6a3d;--accent-ink:#ffffff}
+@media (prefers-color-scheme: dark){
+  :root[data-vibe="en"]:not([data-theme="light"]){--bg:#110b1f;--accent:#a78bfa;--accent2:#f472b6;--accent3:#22d3ee;--accent-ink:#14062a}
+  :root[data-vibe="fr"]:not([data-theme="light"]){--bg:#0a0f24;--accent:#7090ff;--accent2:#ff6b7a;--accent3:#9fc0ff;--accent-ink:#06102e}
+  :root[data-vibe="zh"]:not([data-theme="light"]){--bg:#1c0b08;--accent:#ff5263;--accent2:#ffc53d;--accent3:#ff8a5c;--accent-ink:#2a0606}
+}
+
+/* Moving background: blobs, a pattern per language, and slang words floating up */
+.bgfx{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bgfx .pattern{position:absolute;inset:0;opacity:.55}
+:root[data-vibe="en"] .bgfx .pattern{background-image:radial-gradient(color-mix(in srgb,var(--accent) 22%,transparent) 1.3px,transparent 1.6px);background-size:22px 22px}
+:root[data-vibe="fr"] .bgfx .pattern{background-image:repeating-linear-gradient(180deg,color-mix(in srgb,var(--accent) 7%,transparent) 0 9px,transparent 9px 26px)}
+:root[data-vibe="zh"] .bgfx .pattern{opacity:.4;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg fill='none' stroke='%23c8102e' stroke-opacity='.09' stroke-width='2'%3E%3Cpath d='M4 4h48v48H4zM14 14h28v28H14zM24 24h8v8h-8z'/%3E%3C/g%3E%3C/svg%3E");background-size:56px 56px}
+.blob{position:absolute;width:46vmax;height:46vmax;border-radius:50%;filter:blur(80px);opacity:.30;animation:drift 22s ease-in-out infinite alternate}
+.blob.b1{background:var(--accent);top:-20vmax;left:-14vmax}
+.blob.b2{background:var(--accent2);top:18vh;right:-18vmax;animation-duration:28s;animation-delay:-7s}
+.blob.b3{background:var(--accent3);bottom:-24vmax;left:22vw;animation-duration:33s;animation-delay:-13s;opacity:.22}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(6vmax,4vmax) scale(1.12)}100%{transform:translate(-4vmax,8vmax) scale(.92)}}
+.glyphs span{position:absolute;bottom:-80px;left:var(--x);font-family:var(--display);font-weight:800;font-size:var(--s);color:var(--accent);white-space:nowrap;opacity:0;animation:floatup var(--d) linear infinite;animation-delay:var(--dl)}
+@keyframes floatup{0%{transform:translateY(0) rotate(var(--r));opacity:0}12%{opacity:.14}85%{opacity:.14}100%{transform:translateY(-120vh) rotate(calc(var(--r) * -1));opacity:0}}
+
+/* The Z logo */
+.brand{font-size:21px;font-weight:800;gap:1px;letter-spacing:-.03em}
+.zmark{display:inline-grid;place-items:center;font-size:1.55em;width:1em;height:1em;margin:0 .06em;border-radius:.26em;background:var(--grad);color:#fff;font-weight:900;line-height:1;font-family:"Arial Black",var(--display);
+  transform:rotate(-8deg);box-shadow:0 .18em .5em -.2em var(--accent);animation:zwiggle 6s ease-in-out infinite}
+@keyframes zwiggle{0%,84%,100%{transform:rotate(-8deg)}88%{transform:rotate(7deg) scale(1.08)}93%{transform:rotate(-15deg)}}
+.zmark.zbounce{animation:zpop .75s cubic-bezier(.3,1.7,.5,1)}
+@keyframes zpop{0%{transform:rotate(-8deg) scale(.5)}55%{transform:rotate(12deg) scale(1.18)}100%{transform:rotate(-8deg) scale(1)}}
+.hero-logo{display:inline-flex;align-items:center;font-family:var(--display);font-weight:800;font-size:clamp(34px,6.2vw,58px);letter-spacing:-.045em;margin-bottom:18px}
+.hero-logo .zmark{margin:0 .1em}
+
+/* Hero title in the theme's gradient, with a type style per language */
+.hero h1{background:var(--grad);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 9s linear infinite;padding-bottom:.08em}
+@keyframes shine{to{background-position:220% center}}
+:root[data-vibe="zh"] .hero h1{font-family:"Songti SC","Noto Serif SC","STSong","SimSun",serif;letter-spacing:-.01em}
+:root[data-vibe="fr"] .hero h1{font-family:"Didot","Bodoni 72","Playfair Display",Georgia,serif;font-style:italic;letter-spacing:-.02em}
+:root[data-vibe="en"] .hero h1{font-weight:800}
+.eyebrow{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* Livelier controls */
+.card{position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--grad);background-size:200% 100%;animation:shine 6s linear infinite}
+:root[data-vibe="zh"] .card,:root[data-vibe="zh"] .box{border-color:color-mix(in srgb,var(--accent2) 35%,var(--line))}
+.btn{background:var(--grad);background-size:170% 100%;box-shadow:0 10px 24px -12px var(--accent);transition:transform .15s ease,background-position .45s ease,box-shadow .2s}
+.btn:hover{filter:none;background-position:100% 0;transform:translateY(-1px)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:var(--soft);box-shadow:none}
+.tagx.paste,.tagx.paste:hover{background:var(--grad);background-size:170% 100%}
+.seg button{transition:color .2s,background .2s}
+.seg button[aria-checked="true"]{color:var(--accent)}
+.chip{transition:transform .15s,border-color .2s}
+.chip:hover{transform:translateY(-1px)}
+.chip[aria-checked="true"]{background:var(--accent);color:var(--accent-ink)}
+.swap{transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.swap:hover{transform:rotate(180deg)}
+.box{transition:transform .25s,box-shadow .25s}
+.box:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.step .n{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:22px}
+
+/* Answers arrive with motion */
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.out-body.pop{animation:rise .45s cubic-bezier(.2,.8,.2,1)}
+.out-body.pop mark.hl,#slangList mark.hl{display:inline-block;animation:markpop .55s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes markpop{0%{transform:scale(.7);opacity:.2}100%{transform:none;opacity:1}}
+.insights.pop .box{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+.insights.pop .col:first-child .box:nth-child(2){animation-delay:.08s}
+.insights.pop .col:last-child .box:nth-child(1){animation-delay:.12s}
+.insights.pop .col:last-child .box:nth-child(2){animation-delay:.18s}
+.insights.pop .col:last-child .box:nth-child(3){animation-delay:.24s}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* Learn the slang: where it fits, examples in context, a quick check */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.fit-cap{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-top:10px}
+.fit-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.ctxfit{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid;line-height:1.3}
+.ctxfit i{font-style:normal;font-weight:800}
+.ctxfit.ok{color:var(--c3);border-color:color-mix(in srgb,var(--c3) 40%,transparent);background:color-mix(in srgb,var(--c3) 10%,transparent)}
+.ctxfit.careful{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 40%,transparent);background:color-mix(in srgb,var(--warn) 10%,transparent)}
+.ctxfit.avoid{color:var(--c4);border-color:color-mix(in srgb,var(--c4) 40%,transparent);background:color-mix(in srgb,var(--c4) 9%,transparent)}
+.ctxfit.mini{font-size:11px;padding:2px 8px}
+.fit-why{font-size:13px;color:var(--muted);margin-top:6px}
+.g-mean .fit-row{margin-top:6px}
+details.learn{margin-top:10px;border-radius:14px;background:color-mix(in srgb,var(--accent) 6%,var(--surface));border:1px solid color-mix(in srgb,var(--accent) 20%,transparent)}
+details.learn summary{cursor:pointer;list-style:none;padding:9px 12px;font-size:14px;font-weight:650;color:var(--accent);display:flex;gap:8px;align-items:center}
+details.learn summary::-webkit-details-marker{display:none}
+details.learn summary::after{content:"›";margin-left:auto;font-size:18px;line-height:1;transition:transform .25s}
+details.learn[open] summary::after{transform:rotate(90deg)}
+.learn-body{padding:0 12px 12px;display:flex;flex-direction:column;gap:10px;animation:rise .35s ease}
+.ex-card{background:var(--surface);border-radius:12px;padding:10px 12px;border:1px solid var(--line);border-left:3px solid var(--accent2)}
+.ex-sit{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.ex-text{font-size:16px;margin-top:3px}
+.ex-mean{font-size:13px;color:var(--muted)}
+.quiz{display:flex;flex-direction:column;gap:8px}
+.quiz-q{font-size:14px;font-weight:600}
+.quiz-a{display:flex;gap:8px}
+.quiz-a button{flex:1;padding:8px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:14px;font-weight:600;transition:transform .15s,border-color .2s}
+.quiz-a button:hover{border-color:var(--accent)}
+.quiz-a button:active{transform:scale(.95)}
+.quiz-res{font-size:13px;line-height:1.45;animation:rise .3s ease}
+.quiz-res.ok b{color:var(--c3)} .quiz-res.no b{color:var(--c4)}
+.learn-note{font-size:13px;color:var(--muted)}
+
+@media (prefers-reduced-motion: reduce){
+  .blob,.glyphs span,.zmark,.hero h1,.card::before,.out-body.pop,.out-body.pop mark.hl,#slangList mark.hl,.insights.pop .box,.learn-body,.quiz-res{animation:none}
+  .glyphs{display:none}
+  .reveal{opacity:1;transform:none;transition:none}
+  :root{transition:none}
+}
+
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.sk i,.tagx.pending::before{animation:none}}
 </style>
 </head>
 <body>
+<div class="bgfx" aria-hidden="true"><div class="pattern"></div><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="glyphs" id="glyphs"></div></div>
 
 <header class="nav">
   <div class="wrap nav-in">
-    <a class="brand" href="#top" aria-label="SameVibe home">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h10a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M19 9h1a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v3l-4-3h-3"/></svg>
-      SameVibe
-    </a>
+    <a class="brand" href="#top" aria-label="Tranzlator home"><span>Tran</span><span class="zmark" aria-hidden="true">Z</span><span>lator</span></a>
     <nav class="links" aria-label="Sections">
       <a href="#translator">Translate</a>
       <a href="#library">History</a>
@@ -299,6 +431,7 @@ footer p{max-width:70ch}
 
 <main id="top">
   <section class="hero wrap">
+    <div class="hero-logo" aria-hidden="true">Tran<span class="zmark">Z</span>lator</div>
     <p class="eyebrow">Français · English · 中文</p>
     <h1>Translate the vibe, not just the words.</h1>
     <p class="lede">Paste a message from WeChat or WhatsApp. Slang comes out as slang, and the tone stays intact.</p>
@@ -335,6 +468,7 @@ footer p{max-width:70ch}
           <textarea id="srcText" maxlength="1500" placeholder="Paste or type a message" aria-label="Message to translate"></textarea>
           <div class="src-view" id="srcView" tabindex="0" role="button" aria-label="Edit the message" hidden></div>
           <div class="pane-foot">
+            <button class="tagx paste" id="pasteBtn" type="button">Paste &amp; translate</button>
             <span id="detected"></span>
             <span class="sp"></span>
             <span id="count">0 / 1500</span>
@@ -437,7 +571,7 @@ footer p{max-width:70ch}
   <section id="how" class="wrap block">
     <div class="block-head">
       <h2>Built for how students really text.</h2>
-      <p class="sub">Regular translators give you the words. SameVibe gives you what your friend meant.</p>
+      <p class="sub">Regular translators give you the words. Tranzlator gives you what your friend meant.</p>
     </div>
     <ol class="steps">
       <li class="step"><span class="n">01</span><h3>Paste</h3><p>One message, or the whole conversation as context. The source language is detected for you.</p></li>
@@ -576,7 +710,7 @@ var I18N = {
   glossEmpty:["No entry matches. The translator will still try, and will mark the term as unsure if it does not know it.","Aucune entrée ne correspond. Le traducteur essaiera quand même et signalera le terme comme incertain s'il ne le connaît pas.","没有匹配的词条。翻译器仍会尝试，遇到不认识的词会标为“不确定”。"],
   fewer:["Show fewer","Afficher moins","收起"],
   howH:["Built for how students really text.","Pensé pour la vraie façon d'écrire des étudiants.","为学生真实的聊天方式而设计。"],
-  howSub:["Regular translators give you the words. SameVibe gives you what your friend meant.","Les traducteurs classiques te donnent les mots. SameVibe te donne ce que ton ami voulait dire.","普通翻译器给你的是字面，SameVibe 给你的是朋友真正的意思。"],
+  howSub:["Regular translators give you the words. Tranzlator gives you what your friend meant.","Les traducteurs classiques te donnent les mots. Tranzlator te donne ce que ton ami voulait dire.","普通翻译器给你的是字面，Tranzlator 给你的是朋友真正的意思。"],
   s1h:["Paste","Colle","粘贴"],
   s1p:["One message, or the whole conversation as context. The source language is detected for you.","Un message, ou toute la conversation comme contexte. La langue d'origine est détectée automatiquement.","一条消息，或把整段对话作为背景。源语言会自动识别。"],
   s2h:["Choose a mode","Choisis un mode","选择模式"],
@@ -605,7 +739,7 @@ var I18N = {
   variant:["Variant","Variante","另一种说法"],
   errSlow:["The model is taking too long to answer. Try again in a moment.","Le modèle met trop de temps à répondre. Réessaie dans un instant.","模型响应太慢，请稍后再试。"],
   errFail:["The translation did not come through. Check your connection and try again.","La traduction n'a pas abouti. Vérifie ta connexion et réessaie.","翻译没有成功。请检查网络后重试。"],
-  errQuota:["Today's free AI allowance for SameVibe is used up. Single slang terms (try 111 or mdr) and messages someone already translated still work. Full translations are back at {time}.","Le quota gratuit d'IA de SameVibe est épuisé pour aujourd'hui. Les termes d'argot seuls (essaie 111 ou mdr) et les messages déjà traduits par quelqu'un fonctionnent toujours. Les traductions complètes reviennent à {time}.","SameVibe 今天的免费 AI 额度已用完。单个俚语（试试 111 或 mdr）和别人翻译过的消息仍然可用。完整翻译将在 {time} 恢复。"],
+  errQuota:["Today's free AI allowance for Tranzlator is used up. Single slang terms (try 111 or mdr) and messages someone already translated still work. Full translations are back at {time}.","Le quota gratuit d'IA de Tranzlator est épuisé pour aujourd'hui. Les termes d'argot seuls (essaie 111 ou mdr) et les messages déjà traduits par quelqu'un fonctionnent toujours. Les traductions complètes reviennent à {time}.","Tranzlator 今天的免费 AI 额度已用完。单个俚语（试试 111 或 mdr）和别人翻译过的消息仍然可用。完整翻译将在 {time} 恢复。"],
   errSlowDown:["You're sending a lot of messages in a row. Wait a few seconds, then try again.","Tu envoies beaucoup de messages à la suite. Attends quelques secondes, puis réessaie.","你发得有点快，等几秒再试。"],
   tag_quick:["Quick","Rapide","快速"],
   tag_full:["Full analysis","Analyse complète","完整分析"],
@@ -631,6 +765,22 @@ var I18N = {
   r_asked:["you asked for it.","tu l'as demandée.","你要求了完整分析。"],
   r_default:["the message is too long for the quick mode.","le message est trop long pour le mode rapide.","消息太长，不适合快速模式。"],
   deeper:["Full analysis","Analyse complète","完整分析"],
+  pasteBtn:["Paste & translate","Coller et traduire","粘贴并翻译"],
+  pasteAria:["Paste the copied message and translate it","Coller le message copié et le traduire","粘贴已复制的消息并翻译"],
+  pasteEmpty:["Your clipboard is empty. Copy a message in WeChat or WhatsApp first.","Ton presse-papiers est vide. Copie d'abord un message dans WeChat ou WhatsApp.","剪贴板是空的，请先在微信或 WhatsApp 里复制一条消息。"],
+  pasteBlocked:["This browser blocks direct pasting. Long-press the box and choose Paste: it will translate right away.","Ce navigateur bloque le collage direct. Appuie longuement dans la zone et choisis Coller : la traduction part tout de suite.","此浏览器不允许直接粘贴。请长按输入框并选择“粘贴”，会立即开始翻译。"],
+  whenUse:["When to use it:","Quand l'utiliser :","什么时候用："],
+  ironic:["Ironic:","Ironique :","反讽："],
+  whereFits:["Where it fits","Où l'utiliser","适用场合"],
+  ctx_friends:["Friends","Amis","朋友"], ctx_group:["Group chats","Groupes","群聊"], ctx_new:["New people","Nouvelles rencontres","刚认识的人"], ctx_work:["Profs & work","Profs et travail","老师和工作"],
+  ctxTo_friends:["a close friend","un(e) ami(e) proche","好朋友"], ctxTo_group:["your class group chat","le groupe de ta classe","班级群"], ctxTo_new:["someone you just met","quelqu'un que tu viens de rencontrer","刚认识的人"], ctxTo_work:["your professor","ton prof","你的老师"],
+  fit_ok:["Fine","OK","可以用"], fit_careful:["Careful","Prudence","小心用"], fit_avoid:["Avoid","À éviter","别用"],
+  learnBtn:["Learn “{term}” in context","Apprendre « {term} » en contexte","在语境中学会“{term}”"],
+  inContext:["In context","En contexte","语境例句"],
+  quizQ:["Quick check: would you send “{term}” to {ctx}?","Petit test : enverrais-tu « {term} » à {ctx} ?","小测试：你会把“{term}”发给{ctx}吗？"],
+  quizYes:["Yes","Oui","会"], quizNo:["Better not","Plutôt pas","最好别"],
+  quizRight:["Right!","Bien vu !","答对了！"], quizWrong:["Not quite.","Pas tout à fait.","不太对。"],
+  noExamples:["Tap Full analysis to get example sentences.","Touche Analyse complète pour avoir des phrases d'exemple.","点“完整分析”获取例句。"],
   deeperIntro:["Quick mode kept this short. Tap Full analysis for other ways to say it, who it suits and the meaning in context.","Le mode rapide va à l'essentiel. Touche Analyse complète pour d'autres formulations, à qui ça convient et le sens en contexte.","快速模式只给出要点。点“完整分析”查看其他说法、适合对象和语境含义。"]
 };
 
@@ -641,7 +791,7 @@ var TXT = [
   ['[data-mode="same_vibe"]',"m_same_vibe"], ['[data-mode="neutral"]',"m_neutral"], ['[data-mode="explain"]',"m_explain"],
   ["#audLab","audLab"],
   ['[data-aud="friend"]',"a_friend"], ['[data-aud="classmate"]',"a_classmate"], ['[data-aud="group"]',"a_group"], ['[data-aud="new"]',"a_new"], ['[data-aud="prof"]',"a_prof"],
-  ['label[for="ctxText"]',"ctxLab"], [".hint","hint"], ["#examples > span","tryEx"],
+  ['label[for="ctxText"]',"ctxLab"], [".hint","hint"], ["#pasteBtn","pasteBtn"], ["#examples > span","tryEx"],
   ["#slangBox h3","hSlang"], ["#maskOptTxt","maskOpt"], ["#deeperBtn","deeper"], ["#replyBox h3","hReply"], ["#toneBox h3","hTone"], ["#meanBox h3","hMean"], ["#altBox h3","hAlt"],
   ["#library h2","libH"], ["#library .sub","libSub"], ["#tabRecent","tabRecent"], ["#tabSaved","tabSaved"], ["#library .lib-foot span","libNote"], ["#clearLib","clearLib"],
   ["#slang h2","glossH"], ["#slang .sub","glossSub"], ['[data-gl="all"]',"all"],
@@ -652,7 +802,7 @@ var TXT = [
 ];
 var ARIA = [
   ["#notesLang","siteLang"], ["#fromLang","fromAria"], ["#toLang","toAria"], ["#swapBtn","swap"], ["#modeSeg","modeAria"],
-  ["#srcText","srcAria"], ["#srcView","editAria"], ["#clearBtn","clearAria"], ["#speakBtn","speakAria"], ["#copyBtn","copyAria"], ["#saveBtn","saveAria"], ["#glossQ","glossAria"]
+  ["#srcText","srcAria"], ["#srcView","editAria"], ["#clearBtn","clearAria"], ["#pasteBtn","pasteAria"], ["#speakBtn","speakAria"], ["#copyBtn","copyAria"], ["#saveBtn","saveAria"], ["#glossQ","glossAria"]
 ];
 var PH = [["#srcText","srcPh"], ["#ctxText","ctxPh"], ["#glossQ","glossPh"]];
 
@@ -681,9 +831,9 @@ var EXAMPLES = [
     good_for:["Friends, classmates, group chats","Amis, camarades, groupes","朋友、同学、群聊"],
     careful_with:["Professors and staff: far too slangy","Profs et administration : beaucoup trop familier","老师和教职工：太口语化了"],
     slang:[
-      {term:"笑死我了", reading:"xiào sǐ wǒ le", literal:["laughing myself to death","je meurs de rire",""], meaning:["Something is hilarious. Often typed as xswl.","Quelque chose est hilarant. Souvent écrit xswl.","觉得某事非常好笑，常缩写为 xswl。"], equivalent:"I'm dead lol", tag:T_NET},
-      {term:"yyds", reading:"永远的神 · yǒngyuǎn de shén", literal:["eternal god","dieu éternel",""], meaning:["The best of all time. Used for people, food, anything you love.","Le meilleur de tous les temps. Se dit d'une personne, d'un plat, de tout ce qu'on adore.","史上最强。可以形容人、食物或任何你喜欢的东西。"], equivalent:"the GOAT", tag:T_NET},
-      {term:"摆烂", reading:"bǎi làn", literal:["let it rot","laisser pourrir",""], meaning:["To stop trying on purpose because things already look bad.","Arrêter exprès de faire des efforts parce que c'est déjà mal parti.","事情已经不顺，就干脆不再努力。"], equivalent:"rot", tag:T_STU}
+      {term:"笑死我了", reading:"xiào sǐ wǒ le", literal:["laughing myself to death","je meurs de rire",""], meaning:["Something is hilarious. Often typed as xswl.","Quelque chose est hilarant. Souvent écrit xswl.","觉得某事非常好笑，常缩写为 xswl。"], equivalent:"I'm dead lol", use:["Friends and group chats; never in emails or with teachers.", "Entre amis et en groupe ; jamais dans un e-mail ou avec un prof.", "朋友和群聊里用；邮件里或对老师别用。"], fit:"ooca", why:["Too casual for teachers or formal messages.", "Trop familier pour un prof ou un message formel.", "对老师或正式消息来说太随意。"], ex:[{s:["Friend sends a meme", "Un ami envoie un mème", "朋友发来表情包"], t:"哈哈哈笑死我了，这也太真实了", m:["Haha I'm dead, that's so relatable", "Haha je suis mort, c'est trop vrai", "哈哈笑死了，太真实了"]}], tag:T_NET},
+      {term:"yyds", reading:"永远的神 · yǒngyuǎn de shén", literal:["eternal god","dieu éternel",""], meaning:["The best of all time. Used for people, food, anything you love.","Le meilleur de tous les temps. Se dit d'une personne, d'un plat, de tout ce qu'on adore.","史上最强。可以形容人、食物或任何你喜欢的东西。"], equivalent:"the GOAT", use:["Praising a person or food among friends; sounds childish if overused.", "Pour encenser une personne ou un plat entre amis ; lourd si on en abuse.", "朋友间夸人或夸食物；用多了显得幼稚。"], fit:"ooca", why:["Can sound childish or overused with people you don't know.", "Peut sembler puéril ou usé avec des inconnus.", "对不熟的人可能显得幼稚或过时。"], ex:[{s:["Group chat about food", "Groupe qui parle de bouffe", "群里聊美食"], t:"这家火锅yyds！", m:["This hotpot place is the GOAT!", "Ce resto de hotpot, c'est le GOAT !", "这家火锅永远的神！"]}], tag:T_NET},
+      {term:"摆烂", reading:"bǎi làn", literal:["let it rot","laisser pourrir",""], meaning:["To stop trying on purpose because things already look bad.","Arrêter exprès de faire des efforts parce que c'est déjà mal parti.","事情已经不顺，就干脆不再努力。"], equivalent:"rot", use:["Joking about your own laziness; can sound rude about someone else.", "Pour se moquer de sa propre flemme ; vexant si on le dit de quelqu'un d'autre.", "自嘲偷懒时用；说别人可能显得不礼貌。"], fit:"ooca", why:["Saying it about someone else's work can sound insulting.", "Le dire du travail de quelqu'un d'autre peut vexer.", "说别人的工作“摆烂”可能冒犯人。"], ex:[{s:["Before an exam, with a roommate", "Avant un exam, avec un coloc", "考试前和室友聊天"], t:"复习不完了，直接摆烂吧", m:["Can't finish revising, I'm just giving up", "Je n'arriverai pas à tout réviser, je lâche l'affaire", "复习不完了，干脆放弃吧"]}], tag:T_STU}
     ],
     alternatives:[
       {text:"lmao he's actually the best, but I'm doing nothing today", label:["A bit softer","Un peu plus doux","稍微温和"]},
@@ -703,9 +853,9 @@ var EXAMPLES = [
     register:5, tone_label:["Stressed but friendly","Stressé mais amical","有压力但友好"], good_for:FRIENDS,
     careful_with:["Anyone senior: 寄了 is internet slang","Toute personne plus âgée ou hiérarchique : 寄了 est de l'argot internet","长辈或上级：“寄了”是网络用语"],
     slang:[
-      {term:"no cap", literal:["no lie","sans mensonge","不撒谎"], meaning:["I'm serious, I'm not exaggerating.","Je suis sérieux, je n'exagère pas.","我是认真的，没有夸张。"], equivalent:"说真的", equivalent_reading:"shuō zhēn de", tag:T_GENZ},
-      {term:"I'm cooked", literal:["I have been cooked","je suis cuit","我被煮熟了"], meaning:["I'm done for. Here: I think I failed.","Je suis fichu. Ici : je pense avoir raté.","我完了。这里指：觉得自己考砸了。"], equivalent:"寄了", equivalent_reading:"jì le", tag:T_GENZ},
-      {term:"boba", literal:"", meaning:["Bubble tea.","Bubble tea (thé aux perles).","珍珠奶茶。"], equivalent:"奶茶", equivalent_reading:"nǎichá", tag:["Food","Nourriture","饮食"]}
+      {term:"no cap", literal:["no lie","sans mensonge","不撒谎"], meaning:["I'm serious, I'm not exaggerating.","Je suis sérieux, je n'exagère pas.","我是认真的，没有夸张。"], equivalent:"说真的", equivalent_reading:"shuō zhēn de", use:["Casual chats; 说真的 stays polite even with older people.", "Échanges détendus ; 说真的 reste poli même avec des aînés.", "日常聊天用；“说真的”对长辈也不失礼。"], fit:"oooa", why:["Too slangy for a professor or a job email.", "Trop argotique pour un prof ou un e-mail pro.", "对老师或工作邮件来说太俚语化。"], ex:[{s:["Recommending a café", "Recommander un café", "推荐咖啡店"], t:"no cap this is the best coffee on campus", m:["Honestly, this is the best coffee on campus", "Sans mentir, c'est le meilleur café du campus", "说真的，这是校园里最好喝的咖啡"]}], tag:T_GENZ},
+      {term:"I'm cooked", literal:["I have been cooked","je suis cuit","我被煮熟了"], meaning:["I'm done for. Here: I think I failed.","Je suis fichu. Ici : je pense avoir raté.","我完了。这里指：觉得自己考砸了。"], equivalent:"寄了", equivalent_reading:"jì le", use:["Only with peers who know internet slang; avoid with teachers.", "Seulement entre jeunes qui connaissent l'argot internet ; pas avec un prof.", "只跟懂网络用语的同龄人用；别对老师说。"], fit:"ooca", why:["Sounds unprofessional and alarming to a teacher.", "Paraît peu sérieux et inquiétant pour un prof.", "对老师说显得不专业，还会让人担心。"], ex:[{s:["Group project deadline", "Deadline d'un projet de groupe", "小组作业截止前"], t:"3 hours left and nothing done, we're cooked", m:["3 hours left and nothing done, we're done for", "Plus que 3 h et rien n'est fait, on est cuits", "只剩3小时，啥都没做，我们完了"]}], tag:T_GENZ},
+      {term:"boba", literal:"", meaning:["Bubble tea.","Bubble tea (thé aux perles).","珍珠奶茶。"], equivalent:"奶茶", equivalent_reading:"nǎichá", use:["Everyday word, fine in any situation.", "Mot courant, convient partout.", "日常用词，什么场合都行。"], fit:"oooo", why:["", "", ""], ex:[{s:["Inviting a classmate", "Inviter un camarade", "约同学"], t:"want to grab boba after class?", m:["Want to get bubble tea after class?", "On va boire un bubble tea après le cours ?", "下课去喝奶茶吗？"]}], tag:["Food","Nourriture","饮食"]}
     ],
     alternatives:[
       {text:"真的，这考试太难了，我完蛋了。一会儿去喝奶茶吗？", pinyin:"Zhēn de, zhè kǎoshì tài nán le, wǒ wándàn le. Yíhuìr qù hē nǎichá ma?", label:["Casual, less internet slang","Familier, moins d'argot internet","口语，网络用语较少"]},
@@ -725,11 +875,11 @@ var EXAMPLES = [
     register:5, tone_label:["Relaxed, friendly","Détendu, amical","轻松、友好"], good_for:FRIENDS,
     careful_with:["Professors: \"wesh\" can sound disrespectful","Profs : « wesh » peut paraître irrespectueux","老师：“wesh”可能显得不礼貌"],
     slang:[
-      {term:"Wesh", literal:"", meaning:["A casual greeting, like \"yo\". It comes from Arabic and is common in French youth slang.","Salutation familière, comme « yo ». Vient de l'arabe, courante dans l'argot des jeunes.","很随意的打招呼方式，类似“哟”。源自阿拉伯语，在法国年轻人中很常见。"], equivalent:"Yo", tag:["Greeting","Salutation","打招呼"]},
-      {term:"t'es chaud", literal:["are you hot","","你热吗"], meaning:["Are you up for it?","Tu es partant ?","你想去吗？"], equivalent:"you down", tag:T_CAS},
-      {term:"un grec", literal:["a Greek","","一个希腊人"], meaning:["A kebab sandwich, mostly said around Paris.","Un kebab, surtout en région parisienne.","土耳其烤肉卷，主要是巴黎一带的说法。"], equivalent:"a kebab", tag:["Regional","Régional","地方用语"]},
-      {term:"la dalle", literal:"", meaning:["\"Avoir la dalle\" means to be very hungry.","« Avoir la dalle » : avoir très faim.","“avoir la dalle”意思是非常饿。"], equivalent:"starving", tag:T_CAS},
-      {term:"partiels", literal:"", meaning:["University exams, usually midterms or end-of-semester tests.","Examens universitaires, en milieu ou en fin de semestre.","大学考试，通常指期中或期末考试。"], equivalent:"midterms", tag:T_STU}
+      {term:"Wesh", literal:"", meaning:["A casual greeting, like \"yo\". It comes from Arabic and is common in French youth slang.","Salutation familière, comme « yo ». Vient de l'arabe, courante dans l'argot des jeunes.","很随意的打招呼方式，类似“哟”。源自阿拉伯语，在法国年轻人中很常见。"], equivalent:"Yo", use:["Close friends only; can sound disrespectful to strangers or staff.", "Seulement entre proches ; peut paraître irrespectueux avec un inconnu ou le personnel.", "只对熟人用；对陌生人或老师可能显得不礼貌。"], fit:"ocaa", why:["Can sound rude or too street with strangers and staff.", "Peut paraître impoli ou trop « rue » avec des inconnus ou le personnel.", "对陌生人或老师可能显得粗鲁、太街头。"], ex:[{s:["Greeting a close friend", "Saluer un pote proche", "和好朋友打招呼"], t:"Wesh, bien ou quoi ?", m:["Yo, you good?", "Salut, ça va ?", "嘿，最近还好吗？"]}], tag:["Greeting","Salutation","打招呼"]},
+      {term:"t'es chaud", literal:["are you hot","","你热吗"], meaning:["Are you up for it?","Tu es partant ?","你想去吗？"], equivalent:"you down", use:["Casual invitations between friends.", "Invitations entre amis.", "朋友之间约人时用。"], fit:"ooca", why:["Too casual for professors; ambiguous with someone you just met.", "Trop familier pour un prof ; ambigu avec quelqu'un qu'on vient de rencontrer.", "对老师太随意；对刚认识的人可能引起误会。"], ex:[{s:["Planning a night out", "Organiser une sortie", "约周末出去玩"], t:"T'es chaud pour un ciné samedi ?", m:["You down for a movie on Saturday?", "Partant pour un ciné samedi ?", "周六想去看电影吗？"]}], tag:T_CAS},
+      {term:"un grec", literal:["a Greek","","一个希腊人"], meaning:["A kebab sandwich, mostly said around Paris.","Un kebab, surtout en région parisienne.","土耳其烤肉卷，主要是巴黎一带的说法。"], equivalent:"a kebab", use:["Fine anywhere; mostly heard around Paris.", "Convient partout ; surtout en région parisienne.", "哪里都能用；主要是巴黎一带的说法。"], fit:"oooc", why:["Fine anywhere, but people outside Paris may not get it.", "Ça passe partout, mais hors de Paris on peut ne pas comprendre.", "哪里都能用，但巴黎以外的人可能听不懂。"], ex:[{s:["After a late class", "Après un cours tardif", "晚课之后"], t:"On se prend un grec avant de rentrer ?", m:["Shall we grab a kebab before going home?", "On prend un kebab avant de rentrer ?", "回家前去吃个烤肉卷？"]}], tag:["Regional","Régional","地方用语"]},
+      {term:"la dalle", literal:"", meaning:["\"Avoir la dalle\" means to be very hungry.","« Avoir la dalle » : avoir très faim.","“avoir la dalle”意思是非常饿。"], equivalent:"starving", use:["Casual chats; say \"I'm very hungry\" in formal settings.", "Entre proches ; « j'ai très faim » dans un cadre formel.", "口语里用；正式场合说“很饿”。"], fit:"ooca", why:["Too familiar with a professor: say « j'ai faim ».", "Trop familier avec un prof : dis « j'ai faim ».", "对老师太随便，应说“j'ai faim”。"], ex:[{s:["Texting a roommate", "Message au coloc", "给室友发消息"], t:"J'ai la dalle, il reste des pâtes ?", m:["I'm starving, is there any pasta left?", "J'ai très faim, il reste des pâtes ?", "我饿死了，还有意大利面吗？"]}], tag:T_CAS},
+      {term:"partiels", literal:"", meaning:["University exams, usually midterms or end-of-semester tests.","Examens universitaires, en milieu ou en fin de semestre.","大学考试，通常指期中或期末考试。"], equivalent:"midterms", use:["Neutral student word, fine with anyone.", "Mot étudiant neutre, convient à tous.", "中性的学生用语，对谁都行。"], fit:"oooo", why:["", "", ""], ex:[{s:["Talking about the semester", "Parler du semestre", "聊这学期"], t:"Les partiels commencent lundi, je stresse", m:["Exams start on Monday, I'm stressed", "Les examens commencent lundi, je stresse", "周一开始考试，我好紧张"]}], tag:T_STU}
     ],
     alternatives:[
       {text:"Hey, wanna grab a kebab tonight? I'm so hungry, exams wrecked me", label:["Casual, lighter slang","Familier, argot plus léger","口语，俚语较少"]},
@@ -749,7 +899,7 @@ var EXAMPLES = [
     good_for:["Group chats, classmates, casual work chats","Groupes, camarades, échanges de travail informels","群聊、同学、非正式的工作群"],
     careful_with:["Formal emails: write a full sentence instead","E-mails formels : écris plutôt une phrase complète","正式邮件：请写完整的句子"],
     slang:[
-      {term:"111", reading:"扣1 · kòu yī", literal:["one one one","un un un",""], meaning:["Got it, ok, I'm in.","Reçu, ok, j'en suis.","收到、好的、算我一个。"], equivalent:"ok ça marche", tag:["Group chat","Groupe","群聊"]}
+      {term:"111", reading:"扣1 · kòu yī", literal:["one one one","un un un",""], meaning:["Got it, ok, I'm in.","Reçu, ok, j'en suis.","收到、好的、算我一个。"], equivalent:"ok ça marche", use:["Group chats, to confirm; write a full sentence in emails.", "Pour confirmer dans un groupe ; une vraie phrase dans un e-mail.", "群聊里确认用；邮件里请写完整句子。"], fit:"oooc", why:["In a formal email, write a full sentence instead.", "Dans un e-mail formel, écris plutôt une vraie phrase.", "正式邮件里请写完整的句子。"], ex:[{s:["Class rep's announcement", "Annonce du délégué", "班长发通知"], t:"收到的扣1 → 111", m:["“Type 1 if you got it” → got it!", "« Tapez 1 si c'est reçu » → reçu !", "“收到请回1” → 收到！"]}], tag:["Group chat","Groupe","群聊"]}
     ],
     alternatives:[
       {text:"Reçu !", label:["Shorter","Plus court","更简短"]},
@@ -967,7 +1117,7 @@ function L(v){ if(Array.isArray(v)){ var x = v[LI[state.ui]]; return x != null ?
 
 var el = {
   from:$("#fromLang"), to:$("#toLang"), swap:$("#swapBtn"), seg:$("#modeSeg"), modeDesc:$("#modeDesc"),
-  src:$("#srcText"), srcView:$("#srcView"), detected:$("#detected"), count:$("#count"), clear:$("#clearBtn"),
+  src:$("#srcText"), srcView:$("#srcView"), detected:$("#detected"), count:$("#count"), clear:$("#clearBtn"), paste:$("#pasteBtn"),
   out:$("#outBody"), exTag:$("#exTag"), maskBadge:$("#maskBadge"), maskOpt:$("#maskOpt"), speak:$("#speakBtn"), copy:$("#copyBtn"), save:$("#saveBtn"),
   ctxBox:$("#ctxBox"), aud:$("#audChips"), ctx:$("#ctxText"), go:$("#goBtn"), examples:$("#examples"),
   insights:$("#insights"), slangList:$("#slangList"), toneBody:$("#toneBody"), meanBox:$("#meanBox"), meanBody:$("#meanBody"),
@@ -1035,7 +1185,8 @@ function exampleEntry(ex, mode){
     r:{ detected_language:ex.from, translation:o.t, pinyin:o.p || "", explanation:L(ex.explanation), register:ex.register,
         tone_label:L(ex.tone_label), good_for:L(ex.good_for), careful_with:L(ex.careful_with),
         slang:ex.slang.map(function(s){ return {term:s.term, reading:s.reading || "", literal:L(s.literal), meaning:L(s.meaning),
-          equivalent:s.equivalent, equivalent_reading:s.equivalent_reading || "", tag:L(s.tag)}; }),
+          equivalent:s.equivalent, equivalent_reading:s.equivalent_reading || "", use:s.use ? L(s.use) : "", fit:codeFit(s.fit), fit_why:s.why ? L(s.why) : "", tag:L(s.tag),
+          examples:(s.ex || []).map(function(x){ return {situation:L(x.s), text:x.t, meaning:L(x.m)}; })}; }),
         alternatives:ex.alternatives.map(function(a){ return {text:a.text, pinyin:a.pinyin || "", label:L(a.label)}; }) } };
 }
 
@@ -1059,7 +1210,7 @@ function instantEntry(h, text){
     r:{ detected_language:g.l, translation:mode === "neutral" ? neutral : eqs[0],
         pinyin:to === "zh" && mode !== "neutral" ? (g.zp || "") : "",
         explanation:L(g.m) + (g.n ? " " + L(g.n) : ""), register:4, tone_label:L(T_CAS), good_for:L(FRIENDS), careful_with:"",
-        slang:[{term:h.hit, reading:L(g.r), literal:"", meaning:L(g.m), equivalent:eqs[0], equivalent_reading:to === "zh" ? (g.zp || "") : "", tag:""}],
+        slang:[{term:h.hit, reading:L(g.r), literal:"", meaning:L(g.m), equivalent:eqs[0], equivalent_reading:to === "zh" ? (g.zp || "") : "", tag:"", fit:glossFit(g), fit_why:g.n ? L(g.n) : "", examples:[]}],
         alternatives:alts.slice(0, 3) } };
 }
 function remember(entry){
@@ -1068,6 +1219,75 @@ function remember(entry){
   history_.unshift(entry); history_ = history_.slice(0, 25); store.set("history", history_);
   renderLib();
 }
+
+
+/* ---------- Tranzlator: learn where a slang term fits ---------- */
+var CTXS = ["friends", "group", "new", "work"];
+var FIT_ICON = {ok:"✓", careful:"!", avoid:"✕"};
+var FIT_CODE = {o:"ok", c:"careful", a:"avoid"};
+function codeFit(code){
+  if(!code) return null;
+  var o = {}; CTXS.forEach(function(k, i){ o[k] = FIT_CODE[code.charAt(i)] || ""; }); return o;
+}
+function normFit(f){
+  if(!f || typeof f !== "object") return null;
+  var o = {}, any = false;
+  CTXS.forEach(function(k){ var v = String(f[k] || "").toLowerCase().trim(); o[k] = /^(ok|careful|avoid)$/.test(v) ? v : ""; if(o[k]) any = true; });
+  return any ? o : null;
+}
+/* Default for glossary terms: fine with friends and groups, careful with new people, avoid at work. Exceptions below (o ok, c careful, a avoid). */
+var GFIT = {"pas grave":"oooo", "btw":"oooc", "imo":"oooc", "rn":"oooc", "brb":"oooc", "omw":"oooc", "idk":"oooc", "dw":"oooc", "tbh":"oooc",
+  "1":"oooc", "dsl":"oooc", "stp":"oooc", "slt":"oooc", "996":"oooc", "dbq":"oooc", "u1s1":"oooc", "内卷":"oooc", "躺平":"oocc", "askip":"oooc", "pk":"oooc", "dm":"oooc",
+  "osef":"ocaa", "relou":"ocaa", "wsh":"ocaa", "bg":"ocaa", "520":"caaa", "1314":"caaa", "ily":"caaa", "sus":"occa"};
+function glossFit(g){ return codeFit(GFIT[g.t[0]] || "ooca"); }
+function fitChips(fit, mini){
+  if(!fit) return "";
+  return '<div class="fit-row">' + CTXS.filter(function(k){ return fit[k]; }).map(function(k){
+    return '<span class="ctxfit ' + fit[k] + (mini ? " mini" : "") + '" title="' + esc(t("fit_" + fit[k])) + '"><i aria-hidden="true">' + FIT_ICON[fit[k]] + "</i>" +
+      esc(t("ctx_" + k)) + '<span class="sr">: ' + esc(t("fit_" + fit[k])) + "</span></span>";
+  }).join("") + "</div>";
+}
+/* The context the quick check asks about: the riskiest one, so the learner meets the limit of the term. */
+function quizCtx(fit){
+  var order = ["work", "new", "group", "friends"];
+  return order.filter(function(k){ return fit[k] === "avoid"; })[0] || order.filter(function(k){ return fit[k] === "careful"; })[0] || "friends";
+}
+function learnBlock(s, i, entry){
+  var h = "";
+  if(s.examples && s.examples.length){
+    h += '<span class="k">' + esc(t("inContext")) + "</span>" + s.examples.map(function(x){
+      return '<div class="ex-card"><div class="ex-sit">' + esc(x.situation) + '</div><div class="ex-text">' + highlight(x.text, [{needle:s.term, c:i % 5 + 1}]) + "</div>" +
+        (x.meaning ? '<div class="ex-mean">' + esc(x.meaning) + "</div>" : "") + "</div>";
+    }).join("");
+  } else if(entry.tier === "quick"){
+    h += '<p class="learn-note">' + esc(t("noExamples")) + "</p>";
+  }
+  if(s.fit){
+    var k = quizCtx(s.fit);
+    h += '<div class="quiz" data-quizbox="' + i + '"><p class="quiz-q">' + esc(t("quizQ").replace("{term}", s.term).replace("{ctx}", t("ctxTo_" + k))) + "</p>" +
+      '<div class="quiz-a"><button type="button" data-quiz="' + i + '|yes">' + esc(t("quizYes")) + '</button><button type="button" data-quiz="' + i + '|no">' + esc(t("quizNo")) + "</button></div></div>";
+  }
+  if(!h) return "";
+  return '<details class="learn"><summary>🎓 ' + esc(t("learnBtn").replace("{term}", s.term)) + '</summary><div class="learn-body">' + h + "</div></details>";
+}
+
+/* ---------- Tranzlator: one theme per language ---------- */
+var VIBES = {en:["lol", "no cap", "fr", "slay", "ngl", "bet", "delulu", "it's giving"], fr:["mdr", "tkt", "wesh", "jsp", "askip", "frr", "la dalle", "osef"], zh:["yyds", "111", "xswl", "摆烂", "绝绝子", "233", "awsl", "躺平"]};
+var VIBE_COLOR = {en:"#7c3aed", fr:"#2346d8", zh:"#d7192d"};
+function setVibe(lang){
+  if(!VIBES[lang]) lang = "en";
+  var root = document.documentElement;
+  if(root.getAttribute("data-vibe") === lang) return;
+  root.setAttribute("data-vibe", lang);
+  var g = document.getElementById("glyphs");
+  if(g) g.innerHTML = VIBES[lang].map(function(w, i){
+    return '<span style="--x:' + ((i * 12.3 + 3) % 96) + "%;--s:" + (18 + (i % 3) * 12) + "px;--d:" + (19 + (i % 4) * 5) + "s;--dl:" + (-i * 3.4) + "s;--r:" + (i % 2 ? -12 : 10) + 'deg">' + esc(w) + "</span>";
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll(".zmark"), function(z){ z.classList.remove("zbounce"); void z.offsetWidth; z.classList.add("zbounce"); });
+  var mc = document.querySelector('meta[name="theme-color"]'); if(mc) mc.setAttribute("content", VIBE_COLOR[lang]);
+}
+document.addEventListener("animationend", function(e){ if(e.animationName === "zpop") e.target.classList.remove("zbounce"); });
+function replay(node, cls){ node.classList.remove(cls); void node.offsetWidth; node.classList.add(cls); }
 
 /* ---------- rendering ---------- */
 function renderMode(){
@@ -1118,12 +1338,16 @@ function show(entry){
     h += '<p class="out-main" lang="' + entry.to + '">' + highlight(r.translation, pT) + "</p>";
     if(r.pinyin) h += '<p class="pinyin">' + esc(r.pinyin) + "</p>";
   }
+  if(r.irony) h += '<p class="irony"><b>' + esc(t("ironic")) + "</b>" + esc(r.irony) + "</p>";
   el.out.classList.remove("stale");
   el.out.innerHTML = h;
+  setVibe(entry.to);
+  replay(el.out, "pop");
   renderTag();
   el.speak.hidden = !tts;
   renderSaveBtn();
   renderInsights(entry);
+  replay(el.insights, "pop");
 }
 
 /* Which path produced the answer on screen. Tapping the tag says why. */
@@ -1182,7 +1406,9 @@ function renderInsights(entry){
       else if(inGloss(s.term)) tags += '<span class="tag ok">' + esc(t("glossTag")) + "</span>";
       if(tags) top += '<span class="tags">' + tags + "</span>";
       var mean = (s.literal ? "<i>" + literally(esc(s.literal)) + "</i> " : "") + esc(s.meaning);
-      return '<li class="sl"><div class="sl-top">' + top + '</div><p class="sl-mean">' + mean + "</p></li>";
+      var use = s.use ? '<p class="sl-use"><b>' + esc(t("whenUse")) + "</b> " + esc(s.use) + "</p>" : "";
+      var fit = s.fit ? '<p class="fit-cap">' + esc(t("whereFits")) + "</p>" + fitChips(s.fit) + (s.fit_why ? '<p class="fit-why">' + esc(s.fit_why) + "</p>" : "") : "";
+      return '<li class="sl"><div class="sl-top">' + top + '</div><p class="sl-mean">' + mean + "</p>" + use + fit + learnBlock(s, i, entry) + "</li>";
     }).join("") + "</ul>";
   }
 
@@ -1266,7 +1492,7 @@ function renderGloss(){
       var n = src ? L(g.r) : (c === "zh" ? (g.zp || "") : "");
       return '<div' + (src ? ' class="src"' : "") + '><span class="g-lang">' + tags[i] + '</span><span class="g-t" lang="' + c + '">' + esc(txt) + "</span>" +
         (n ? '<span class="g-n">' + esc(n) + "</span>" : "") + "</div>";
-    }).join("") + '<p class="g-mean">' + esc(L(g.m)) + (g.n ? " " + esc(L(g.n)) : "") + "</p></div>";
+    }).join("") + '<div class="g-mean">' + esc(L(g.m)) + (g.n ? " " + esc(L(g.n)) : "") + fitChips(glossFit(g), true) + "</div></div>";
   });
   el.gloss.innerHTML = h;
   setRadio(el.glossLang, "data-gl", glossUI.lang);
@@ -1386,7 +1612,7 @@ function keepAllDetails(str, items, sent){
 }
 function unmaskResult(r, items, sent){
   if(!items || !items.length) return r;
-  ["translation", "explanation", "good_for", "careful_with"].forEach(function(k){ r[k] = unmaskLoose(r[k], items); });
+  ["translation", "explanation", "irony", "good_for", "careful_with"].forEach(function(k){ r[k] = unmaskLoose(r[k], items); });
   r.translation = keepAllDetails(r.translation, items, sent);
   r.alternatives.forEach(function(a){ a.text = unmask(a.text, items); });
   return r;
@@ -1428,7 +1654,9 @@ var RULES = "RULES\n" +
 "- If something is vulgar or could offend, translate it honestly and say so in careful_with.\n" +
 "- If the message has no slang, return an empty slang list. Never invent slang that does not exist.\n" +
 "- A run of digits is never laughter unless the glossary says so. In Chinese chats 1, 11 or 111 means ok or got it, 233 is laughter, 555 is crying.\n" +
-"- If a term looks like slang or an abbreviation and you are not sure what it means, do not guess: keep it unchanged in the translation, list it in slang with \"uncertain\": true, and say in its meaning that the sense is unclear.\n\n";
+"- If a term looks like slang or an abbreviation and you are not sure what it means, do not guess: keep it unchanged in the translation, list it in slang with \"uncertain\": true, and say in its meaning that the sense is unclear.\n" +
+"- For each slang term, \"fit\" rates where the term itself is appropriate, so a learner knows when they could use it too: friends = close friends, group = student group chats, new = someone just met, work = professors, staff or professional messages.\n" +
+"- Irony and sarcasm: if the sender does not literally mean what they write (for example nsdd, 绝绝子 or \"great, another all-nighter\" said with resentment), say what they really mean in \"irony\". Keep the irony in the translation itself, so the reader can feel it. If the message is sincere, \"irony\" is \"\".\n\n";
 
 function buildPrompt(text, tier, ctx, masked){
   ctx = ctx == null ? el.ctx.value.trim() : ctx;
@@ -1448,19 +1676,21 @@ RULES.replace(/\n\n$/, "\n") + (masked ? MASK_RULE : "") + "\n" + glossBlock(tex
 '"translation": the translation in the target language\n' +
 '"pinyin": Hanyu Pinyin with tone marks for the translation when the target is Chinese, otherwise ""\n' +
 '"explanation": what the sender means, one short sentence\n' +
+'"irony": if the sender is ironic or sarcastic, what they really mean, at most 15 words; otherwise ""\n' +
 '"register": integer from 1 (formal) to 5 (heavy slang), for the original message\n' +
 '"tone_label": 2 to 4 words describing the tone\n' +
-'"slang": up to 3 objects, the most important terms only {"term": copied exactly from the message, "reading": pinyin with tone marks if the term is Chinese, otherwise "", "meaning": at most 10 words, "equivalent": the closest expression in the target language, copied exactly from your translation when it appears there, "uncertain": true only when you are not sure of the meaning, otherwise false}';
+'"slang": up to 3 objects, the most important terms only {"term": copied exactly from the message, "reading": pinyin with tone marks if the term is Chinese, otherwise "", "meaning": at most 10 words, "equivalent": the closest expression in the target language, copied exactly from your translation when it appears there, "use": when to use this term and when to avoid it, at most 10 words, "fit": {"friends", "group", "new", "work"} each "ok", "careful" or "avoid", "uncertain": true only when you are not sure of the meaning, otherwise false}';
   return head + ":\n" +
 '"detected_language": "fr", "en" or "zh"\n' +
 '"translation": the translation in the target language\n' +
 '"pinyin": Hanyu Pinyin with tone marks for the translation when the target is Chinese, otherwise ""\n' +
 '"explanation": what the sender means and how it sounds, 1 to 2 sentences (3 to 5 in explain mode)\n' +
+'"irony": if the sender is ironic or sarcastic, what they really mean, at most 15 words; otherwise ""\n' +
 '"register": integer from 1 (formal) to 5 (heavy slang), for the original message\n' +
 '"tone_label": 2 to 4 words describing the tone\n' +
 '"good_for": who this wording suits, at most 8 words\n' +
 '"careful_with": who could take it badly and why, at most 14 words, or ""\n' +
-'"slang": up to 6 objects {"term": copied exactly from the message, "reading": pinyin with tone marks if the term is Chinese (for an abbreviation such as yyds give the full characters, then the pinyin), otherwise "", "literal": the word-for-word meaning if it differs from the real one, otherwise "", "meaning": one short sentence, "equivalent": the closest expression in the target language, copied exactly from your translation when it appears there, "equivalent_reading": pinyin if the equivalent is Chinese, otherwise "", "tag": one or two words such as Internet, Gen Z, Regional, Vulgar, Student life, "uncertain": true only when you are not sure of the meaning, otherwise false}\n' +
+'"slang": up to 6 objects {"term": copied exactly from the message, "reading": pinyin with tone marks if the term is Chinese (for an abbreviation such as yyds give the full characters, then the pinyin), otherwise "", "literal": the word-for-word meaning if it differs from the real one, otherwise "", "meaning": one short sentence, "equivalent": the closest expression in the target language, copied exactly from your translation when it appears there, "equivalent_reading": pinyin if the equivalent is Chinese, otherwise "", "use": when to use this term (with whom, in which situation) and when to avoid it, at most 14 words, "fit": {"friends", "group", "new", "work"} each "ok", "careful" or "avoid", "fit_why": why it is risky where you said careful or avoid, at most 14 words, or "", "examples": 1 or 2 objects {"situation": who and where, 2 to 5 words, "text": a short realistic message in the language of the term that uses the term, "meaning": what that message says}, "tag": one or two words such as Internet, Gen Z, Regional, Vulgar, Student life, "uncertain": true only when you are not sure of the meaning, otherwise false}\n' +
 '"alternatives": exactly 2 objects {"text": another way to say it in the target language, "pinyin": pinyin if Chinese, otherwise "", "label": 2 to 4 words on how it differs}';
 }
 
@@ -1524,7 +1754,7 @@ function ask(sample, prompt, signal, onText, meta){
   return askJSON(sample, prompt, signal, onText, false, meta).catch(function(e){
     var code = e && e.code;
     if(signal.aborted || !sample.isProxy || /^(rate_limited|timeout|daily_quota|slow_down)$/.test(code || "")) throw e;
-    try{ console.warn("SameVibe: retrying after", e && (e.message || e.code)); }catch(x){}
+    try{ console.warn("Tranzlator: retrying after", e && (e.message || e.code)); }catch(x){}
     var wait = code === "busy" ? 1500 : 0;
     return new Promise(function(ok){ setTimeout(ok, wait); }).then(function(){
       if(signal.aborted) throw e;
@@ -1537,11 +1767,12 @@ function normalize(v){
   var reg = Math.round(Number(v.register)); if(!(reg >= 1 && reg <= 5)) reg = 3;
   var r = {
     detected_language: LANGS[v.detected_language] ? v.detected_language : (state.from !== "auto" ? state.from : ""),
-    translation:S(v.translation, 4000), pinyin:S(v.pinyin, 6000), explanation:S(v.explanation, 1500), register:reg,
+    translation:S(v.translation, 4000), pinyin:S(v.pinyin, 6000), explanation:S(v.explanation, 1500), irony:S(v.irony, 300), register:reg,
     tone_label:S(v.tone_label, 60), good_for:S(v.good_for, 120), careful_with:S(v.careful_with, 200),
     slang:(Array.isArray(v.slang) ? v.slang : []).slice(0, 6).map(function(s){ s = s || {};
       return {term:S(s.term, 80), reading:S(s.reading, 120), literal:S(s.literal, 120), meaning:S(s.meaning, 300),
-              equivalent:S(s.equivalent, 80), equivalent_reading:S(s.equivalent_reading, 120), tag:S(s.tag, 24), uncertain:s.uncertain === true}; })
+              equivalent:S(s.equivalent, 80), equivalent_reading:S(s.equivalent_reading, 120), use:S(s.use, 200), fit:normFit(s.fit), fit_why:S(s.fit_why, 200), tag:S(s.tag, 24), uncertain:s.uncertain === true,
+              examples:(Array.isArray(s.examples) ? s.examples : []).slice(0, 2).map(function(x){ x = x || {}; return {situation:S(x.situation, 60), text:S(x.text, 300), meaning:S(x.meaning, 300)}; }).filter(function(x){ return x.text; })}; })
       .filter(function(s){ return s.term; }),
     alternatives:(Array.isArray(v.alternatives) ? v.alternatives : []).slice(0, 3).map(function(a){ a = a || {};
       return {text:S(a.text, 1500), pinyin:S(a.pinyin, 2500), label:S(a.label, 50)}; })
@@ -1688,7 +1919,7 @@ function loadDefaults(){
   if(!d || d.v !== DEFAULTS_V || !LANGS[d.to] || !MODE_RULE[d.mode] || !AUD[d.aud]) return false;
   state.to = d.to; state.mode = d.mode; state.aud = d.aud;
   if(state.from === state.to){ state.from = "auto"; el.from.value = "auto"; }
-  el.to.value = state.to; renderMode(); setRadio(el.aud, "data-aud", state.aud);
+  el.to.value = state.to; renderMode(); setRadio(el.aud, "data-aud", state.aud); setVibe(state.to);
   return true;
 }
 
@@ -1746,11 +1977,11 @@ el.aud.addEventListener("click", function(e){
 });
 el.from.addEventListener("change", function(){
   state.from = el.from.value;
-  if(state.from === state.to){ state.to = state.from === "en" ? "fr" : "en"; el.to.value = state.to; }
+  if(state.from === state.to){ state.to = state.from === "en" ? "fr" : "en"; el.to.value = state.to; setVibe(state.to); }
   rerunIfShown();
 });
 el.to.addEventListener("change", function(){
-  state.to = el.to.value;
+  state.to = el.to.value; setVibe(state.to);
   if(state.from === state.to){ state.from = "auto"; el.from.value = "auto"; }
   rerunIfShown();
 });
@@ -1760,6 +1991,7 @@ el.swap.addEventListener("click", function(){
   state.from = state.to; state.to = src;
   el.from.value = state.from; el.to.value = state.to;
   if(carry){ el.src.value = carry; updateCount(); }
+  setVibe(state.to);
   resetOut("pressGo");
 });
 el.ui.addEventListener("change", function(){
@@ -1792,6 +2024,31 @@ el.clear.addEventListener("click", function(){
   resetOut("outPh"); el.src.focus();
 });
 el.go.addEventListener("click", function(){ translate({scroll:true}); });
+
+/* Round 1 feedback (U1): "It's inconvenient to have to copy and paste messages."
+   One tap reads the clipboard and translates. Pasting into an empty box also translates at once. */
+function pasteAndGo(text){
+  text = String(text || "").trim().slice(0, 1500);
+  if(!text){ toast(t("pasteEmpty")); el.src.focus(); return; }
+  state.example = null; cur = null;
+  showSrcView(false);
+  el.src.value = text; updateCount();
+  translate({scroll:true});
+}
+el.paste.addEventListener("click", function(){
+  try{
+    if(navigator.clipboard && typeof navigator.clipboard.readText === "function"){
+      navigator.clipboard.readText().then(pasteAndGo, function(){ showSrcView(false); el.src.focus(); toast(t("pasteBlocked")); });
+      return;
+    }
+  }catch(e){}
+  showSrcView(false); el.src.focus(); toast(t("pasteBlocked"));
+});
+el.src.addEventListener("paste", function(){
+  var wasEmpty = !el.src.value.trim();
+  if(!wasEmpty || busy) return;
+  setTimeout(function(){ if(el.src.value.trim()){ updateCount(); translate({scroll:true}); } }, 0);
+});
 el.copy.addEventListener("click", function(){ if(cur) copy(cur.r.translation); else toast(t("nothingCopy")); });
 el.save.addEventListener("click", function(){
   if(!cur){ toast(t("translateFirst")); return; }
@@ -1810,6 +2067,17 @@ el.altList.addEventListener("click", function(e){
   var b = e.target.closest("[data-alt]"); if(b && cur) copy(cur.r.alternatives[+b.getAttribute("data-alt")].text);
 });
 el.replyBtn.addEventListener("click", suggestReplies);
+el.slangList.addEventListener("click", function(e){
+  var b = e.target.closest("[data-quiz]"); if(!b || !cur) return;
+  var p = b.getAttribute("data-quiz").split("|"), s = cur.r.slang[+p[0]];
+  if(!s || !s.fit) return;
+  var k = quizCtx(s.fit), v = s.fit[k], right = (p[1] === "yes") === (v === "ok");
+  var box = b.closest(".quiz"), old = box.querySelector(".quiz-res"); if(old) old.remove();
+  var res = document.createElement("p");
+  res.className = "quiz-res " + (right ? "ok" : "no");
+  res.innerHTML = "<b>" + esc(t(right ? "quizRight" : "quizWrong")) + "</b> " + esc(t("ctx_" + k) + ": " + t("fit_" + v) + ". " + (v === "ok" ? (s.use || "") : (s.fit_why || s.use || "")));
+  box.appendChild(res);
+});
 el.out.addEventListener("click", function(e){
   var b = e.target.closest("[data-err]"); if(!b) return;
   if(b.getAttribute("data-err") === "retry") translate();
@@ -1869,7 +2137,15 @@ el.libList.addEventListener("click", function(e){
 });
 
 /* ---------- start ---------- */
+function linkText(){
+  try{ var q = new URLSearchParams(location.search); return String(q.get("text") || q.get("q") || "").trim().slice(0, 1500); }catch(e){ return ""; }
+}
 function start(data){
+  setVibe(state.to);
+  if("IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(list){ list.forEach(function(x){ if(x.isIntersecting){ x.target.classList.add("in"); io.unobserve(x.target); } }); }, {threshold:0.12});
+    Array.prototype.forEach.call(document.querySelectorAll("section.block .block-head, .tabs, .lib, .g-tools, .gloss, .step, .versus"), function(n){ n.classList.add("reveal"); io.observe(n); });
+  }
   el.ui.value = state.ui;
   renderExamples();
   applyLang();
@@ -1880,10 +2156,21 @@ function start(data){
     el.src.value = data.text.slice(0, 1500); updateCount();
     el.insights.hidden = true;
     hintOut("pressGo");
+  } else if(linkText()){
+    /* A link such as ...?text=111&to=fr opens the page and translates at once (for a phone shortcut or a share button). */
+    loadDefaults();
+    var q = new URLSearchParams(location.search);
+    if(LANGS[q.get("to")]){ state.to = q.get("to"); el.to.value = state.to; }
+    if(LANGS[q.get("from")]){ state.from = q.get("from"); el.from.value = state.from; }
+    if(state.from === state.to){ state.from = "auto"; el.from.value = "auto"; }
+    if(MODE_RULE[q.get("mode")]){ state.mode = q.get("mode"); renderMode(); }
+    el.src.value = linkText(); updateCount();
+    try{ history.replaceState(null, "", location.pathname + location.hash); }catch(e){}
+    translate();
   } else if(loadDefaults()){
     hintOut("outPh");                  // returning visitor: empty input, their settings already chosen
   } else {
-    loadExample(EXAMPLES[0]);          // first visit: show what SameVibe does
+    loadExample(EXAMPLES[0]);          // first visit: show what Tranzlator does
   }
   use("tts").then(function(x){ tts = x; if(x && cur) el.speak.hidden = false; });
 }
