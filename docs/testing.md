@@ -4,7 +4,7 @@
 
 ## Automated checks
 
-`tests/` runs the real page and the real Worker code in headless Chromium at 375 px, with a simulated streaming model and an in-memory KV. **55 automated checks, all passing.**
+`tests/` runs the real page and the real Worker code in headless Chromium at 375 px, with a simulated streaming model and an in-memory KV. **57 automated checks, all passing.**
 
 ```bash
 npm i playwright && npx playwright install chromium
@@ -22,7 +22,7 @@ node tests/run.mjs
 | History | Delete one item · *Translate again* |
 | Settings | Target language, mode and audience remembered after a reload; a returning visit opens on an empty input |
 | Keyboard | Esc stops a running translation · C copies the translation |
-| Final version | Irony note for `nsdd` · four *Where it fits* chips per term · *Learn in context* example and quiz · share link `?text=111&to=fr` · theme follows the target language |
+| Final version | Irony note for `nsdd` · four *Where it fits* chips per term · *Learn in context* example and quiz · share link `?text=111&to=fr` · theme and decorations follow the site language (lanterns, tricolour pennants, Eiffel Tower) |
 | Interface | No untranslated labels in English, French or Chinese · mode help with an example · no horizontal scroll at 375 px in dark mode · no JavaScript errors |
 
 Earlier checks (still valid): instant glossary answers, cut or malformed JSON retry, legacy event format, foreign origin or prompt refused (`403` / `400`), same message from a second browser served from the cache, context never cached, rate limit message. The before/after measurements are in [Workflow design](workflow-design.md).

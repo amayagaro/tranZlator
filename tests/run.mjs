@@ -80,7 +80,16 @@ await p.locator('#slangList [data-quiz="0|no"]').click();
 check("quiz answer: 'Better not' for a professor is right", /Right!/.test(await p.textContent("#slangList .quiz-res")), await p.textContent("#slangList .quiz-res"));
 await p.goto(PAGE + "?text=111&to=fr"); await p.waitForTimeout(400);
 check("share link ?text=111&to=fr translates at once and cleans the address", (await p.textContent("#exTag")) === "Instant · glossary" && !p.url().includes("text="));
-check("theme follows the target language", (await p.evaluate(() => document.documentElement.dataset.vibe)) === "fr");
+check("theme follows the site language, not the target", (await p.evaluate(() => document.documentElement.dataset.vibe)) === "en");
+await p.selectOption("#notesLang", "zh"); await p.waitForTimeout(150);
+check("Chinese site: lanterns in the garland, temple and dragon stickers", await p.evaluate(() =>
+  document.documentElement.dataset.vibe === "zh" && document.querySelectorAll('#bunting use[href="#s-lantern"]').length > 10 &&
+  getComputedStyle(document.querySelector('.side[data-for="zh"]')).display === "block" && getComputedStyle(document.querySelector('.side[data-for="en"]')).display === "none"));
+await p.selectOption("#notesLang", "fr"); await p.waitForTimeout(150);
+check("French site: tricolour pennants and Eiffel Tower", await p.evaluate(() =>
+  document.documentElement.dataset.vibe === "fr" && document.querySelectorAll("#bunting path[fill]").length > 10 &&
+  getComputedStyle(document.querySelector('.scene [data-for="fr"]')).display === "block"));
+await p.selectOption("#notesLang", "en"); await p.waitForTimeout(150);
 
 // --- one Reply block; tapping a reply copies it with the WeChat toast; pinyin shown
 check("a single reply block", (await p.locator("#replyBox").count()) === 1 && (await p.locator("text=Suggest replies").count()) === 1);
