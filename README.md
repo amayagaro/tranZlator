@@ -10,7 +10,7 @@ A slang-aware translator for international students who text in French, English 
 
 [![Live demo](https://img.shields.io/badge/demo-live-7c3aed?style=flat-square)](https://amayagaro.github.io/tranZlator/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-1c1c1f?style=flat-square)](LICENSE)
-[![Tests](https://img.shields.io/badge/tests-55%20passing-1f9d55?style=flat-square)](docs/testing.md)
+[![Tests](https://img.shields.io/badge/tests-57%20passing-1f9d55?style=flat-square)](docs/testing.md)
 ![Vanilla JS](https://img.shields.io/badge/vanilla-JavaScript-f7df1e?style=flat-square&logo=javascript&logoColor=black)
 ![Cloudflare Workers AI](https://img.shields.io/badge/Cloudflare-Workers%20AI-f38020?style=flat-square&logo=cloudflare&logoColor=white)
 ![Running cost](https://img.shields.io/badge/running%20cost-%240-1f9d55?style=flat-square)
@@ -63,7 +63,7 @@ Tranzlator translates the **intent and the tone**, explains each slang term, tea
 - Phone numbers, emails, links, @names and WeChat IDs are masked before anything is sent, then restored on screen.
 - History and phrasebook stored in the browser only; settings remembered between visits.
 - Trilingual interface (EN / FR / 中文), keyboard shortcuts, mobile first.
-- A theme per target language (violet pop for English, bleu-blanc-rouge for French, vermilion and gold for Chinese), light and dark, with animations that switch off when the system asks for reduced motion.
+- A look per site language with the same sticker style: lanterns, a temple and a dragon in red and gold for 中文; the Eiffel Tower, baguette, wine and cheese in bleu-blanc-rouge for Français; a royal guard, a corgi, Big Ben and a red bus in navy, red and gold for English. Light and dark, with animations that switch off when the system asks for reduced motion.
 
 ## How it works
 
@@ -143,7 +143,7 @@ RATE_PER_MIN=100 node tests/server.mjs 8808 8807 0.2 &
 node tests/run.mjs
 ```
 
-**55 automated checks** cover routing, masking (no personal detail in any request body), irony, where-it-fits and learn-in-context rendering, share links, language themes, error states, history, remembered settings, keyboard shortcuts, the three interface languages, the 375 px layout and data saved by earlier versions. The manual test campaign on the live site and its fixes are in [docs/testing.md](docs/testing.md).
+**57 automated checks** cover routing, masking (no personal detail in any request body), irony, where-it-fits and learn-in-context rendering, share links, language themes and decorations, error states, history, remembered settings, keyboard shortcuts, the three interface languages, the 375 px layout and data saved by earlier versions. The manual test campaign on the live site and its fixes are in [docs/testing.md](docs/testing.md).
 
 ## Privacy
 
@@ -170,7 +170,7 @@ Details: [docs/architecture.md](docs/architecture.md#privacy).
 ├── worker.js             # Cloudflare Worker: proxy, shared cache, rate limit, logs
 ├── tests/
 │   ├── server.mjs        # Local server: the page + the Worker with a simulated model
-│   └── run.mjs           # 55 automated browser checks
+│   └── run.mjs           # 57 automated browser checks
 ├── docs/                 # Architecture, workflow design, testing, screenshots
 ├── LICENSE
 └── README.md

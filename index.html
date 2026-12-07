@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tranzlator — Slang Translator</title>
-<meta name="theme-color" content="#7c3aed">
+<meta name="theme-color" content="#1d3c8f">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Cdefs%3E%3ClinearGradient id=%27g%27 x1=%270%27 y1=%270%27 x2=%271%27 y2=%271%27%3E%3Cstop offset=%270%27 stop-color=%27%237c3aed%27/%3E%3Cstop offset=%271%27 stop-color=%27%23ec4899%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27url(%23g)%27/%3E%3Ctext x=%2732%27 y=%2748%27 font-family=%27Arial Black,Arial%27 font-weight=%27900%27 font-size=%2744%27 text-anchor=%27middle%27 fill=%27white%27%3EZ%3C/text%3E%3C/svg%3E">
 <!-- Address of your Cloudflare Worker (worker.js), without a slash at the end -->
 <meta name="samevibe-api" content="https://samevibetranslator.garoamaya.workers.dev">
@@ -288,22 +288,22 @@ footer p{max-width:70ch}
 @property --bg{syntax:"<color>";inherits:true;initial-value:#faf7ff}
 :root{--accent2:#ec4899;--accent3:#06b6d4;--grad:linear-gradient(120deg,var(--accent),var(--accent2) 60%,var(--accent3));
   transition:--accent .7s ease,--accent2 .7s ease,--accent3 .7s ease,--bg .7s ease}
-/* English: electric violet, pink and cyan, Gen Z pop */
-:root[data-vibe="en"]{--bg:#faf7ff;--accent:#7c3aed;--accent2:#ec4899;--accent3:#06b6d4;--accent-ink:#ffffff}
-/* Français: bleu, blanc, rouge, a striped "marinière" background */
-:root[data-vibe="fr"]{--bg:#f5f7ff;--accent:#2346d8;--accent2:#ef3b4d;--accent3:#7aa7ff;--accent-ink:#ffffff}
-/* 中文: vermilion red and gold, a 回 lattice pattern */
-:root[data-vibe="zh"]{--bg:#fff6ec;--accent:#d7192d;--accent2:#f2a900;--accent3:#ff6a3d;--accent-ink:#ffffff}
+/* English: royal navy, guardsman red and crown gold */
+:root[data-vibe="en"]{--bg:#f4f6fb;--accent:#1d3c8f;--accent2:#c8102e;--accent3:#d4a017;--accent-ink:#ffffff}
+/* Français: bleu, blanc, rouge, with a touch of Bordeaux, on a cream "fromagerie" background */
+:root[data-vibe="fr"]{--bg:#fbf6ee;--accent:#1f4fbf;--accent2:#e1323f;--accent3:#8c1c3c;--accent-ink:#ffffff}
+/* 中文: lantern red, vermilion and imperial gold */
+:root[data-vibe="zh"]{--bg:#fff4e6;--accent:#c8102e;--accent2:#e0501f;--accent3:#d4a017;--accent-ink:#ffffff}
 @media (prefers-color-scheme: dark){
-  :root[data-vibe="en"]:not([data-theme="light"]){--bg:#110b1f;--accent:#a78bfa;--accent2:#f472b6;--accent3:#22d3ee;--accent-ink:#14062a}
-  :root[data-vibe="fr"]:not([data-theme="light"]){--bg:#0a0f24;--accent:#7090ff;--accent2:#ff6b7a;--accent3:#9fc0ff;--accent-ink:#06102e}
-  :root[data-vibe="zh"]:not([data-theme="light"]){--bg:#1c0b08;--accent:#ff5263;--accent2:#ffc53d;--accent3:#ff8a5c;--accent-ink:#2a0606}
+  :root[data-vibe="en"]:not([data-theme="light"]){--bg:#0b1020;--accent:#86a6ff;--accent2:#ff5c70;--accent3:#f2c94c;--accent-ink:#06102e}
+  :root[data-vibe="fr"]:not([data-theme="light"]){--bg:#140d14;--accent:#7fa0ff;--accent2:#ff6b74;--accent3:#e0708f;--accent-ink:#06102e}
+  :root[data-vibe="zh"]:not([data-theme="light"]){--bg:#1c0907;--accent:#ff5263;--accent2:#ff8a4a;--accent3:#ffc940;--accent-ink:#2a0606}
 }
 
 /* Moving background: blobs, a pattern per language, and slang words floating up */
 .bgfx{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
 .bgfx .pattern{position:absolute;inset:0;opacity:.55}
-:root[data-vibe="en"] .bgfx .pattern{background-image:radial-gradient(color-mix(in srgb,var(--accent) 22%,transparent) 1.3px,transparent 1.6px);background-size:22px 22px}
+:root[data-vibe="en"] .bgfx .pattern{opacity:.7;background-image:repeating-linear-gradient(0deg,color-mix(in srgb,var(--accent2) 6%,transparent) 0 3px,transparent 3px 34px),repeating-linear-gradient(90deg,color-mix(in srgb,var(--accent) 6%,transparent) 0 3px,transparent 3px 34px),repeating-linear-gradient(0deg,color-mix(in srgb,var(--accent) 4%,transparent) 0 12px,transparent 12px 68px),repeating-linear-gradient(90deg,color-mix(in srgb,var(--accent2) 4%,transparent) 0 12px,transparent 12px 68px)}
 :root[data-vibe="fr"] .bgfx .pattern{background-image:repeating-linear-gradient(180deg,color-mix(in srgb,var(--accent) 7%,transparent) 0 9px,transparent 9px 26px)}
 :root[data-vibe="zh"] .bgfx .pattern{opacity:.4;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg fill='none' stroke='%23c8102e' stroke-opacity='.09' stroke-width='2'%3E%3Cpath d='M4 4h48v48H4zM14 14h28v28H14zM24 24h8v8h-8z'/%3E%3C/g%3E%3C/svg%3E");background-size:56px 56px}
 .blob{position:absolute;width:46vmax;height:46vmax;border-radius:50%;filter:blur(80px);opacity:.30;animation:drift 22s ease-in-out infinite alternate}
@@ -397,7 +397,36 @@ details.learn[open] summary::after{transform:rotate(90deg)}
 .quiz-res.ok b{color:var(--c3)} .quiz-res.no b{color:var(--c4)}
 .learn-note{font-size:13px;color:var(--muted)}
 
+/* Postcard decorations: the same die-cut sticker style in every language keeps one identity,
+   while the subjects and colours change with the site language. */
+.stk{display:block;height:calc(var(--h,100px) * var(--k,1));width:auto;overflow:visible;transform:rotate(var(--r,0deg));
+  filter:drop-shadow(2.5px 0 0 #fff) drop-shadow(-2.5px 0 0 #fff) drop-shadow(0 2.5px 0 #fff) drop-shadow(0 -2.5px 0 #fff) drop-shadow(0 10px 14px rgba(20,20,40,.16))}
+[data-for]{display:none}
+:root[data-vibe="zh"] [data-for="zh"],:root[data-vibe="fr"] [data-for="fr"],:root[data-vibe="en"] [data-for="en"]{display:block}
+.hero{position:relative;padding-top:104px}
+.hero > *{position:relative;z-index:1}
+.hero > .hero-art{position:absolute;inset:0;z-index:0;pointer-events:none}
+.bunting{position:absolute;top:0;left:50%;width:100vw;height:72px;transform:translateX(-50%);color:var(--muted);overflow:hidden}
+.bunting svg{display:block;width:100%;height:100%;overflow:visible}
+.bunting .sw{transform-box:view-box;animation:sway 3.2s ease-in-out infinite alternate;animation-delay:var(--dl,0s)}
+@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.side{position:absolute;top:82px}
+.side.l{left:1%}.side.r{right:1%}
+.side.r{animation:bob 5s ease-in-out infinite alternate}
+@keyframes bob{to{translate:0 -8px}}
+.scene{display:flex;justify-content:center;align-items:flex-end;gap:clamp(12px,3.4vw,40px);margin-top:96px;position:relative;z-index:1}
+.scene .stk:nth-child(odd){animation:bob 6s ease-in-out infinite alternate}
+footer{margin-top:0}
+:root[data-vibe="zh"] .hero h1{letter-spacing:.02em}
+@media (max-width:760px){
+  .hero{padding-top:78px;overflow-x:clip}
+  .side{top:64px;--k:.48;max-width:23vw}
+  .side.l{left:-4px}.side.r{right:-4px}
+  .scene{--k:.5;flex-wrap:wrap;row-gap:16px;margin-top:64px}
+}
+
 @media (prefers-reduced-motion: reduce){
+  .bunting .sw,.side.r,.scene .stk{animation:none}
   .blob,.glyphs span,.zmark,.hero h1,.card::before,.out-body.pop,.out-body.pop mark.hl,#slangList mark.hl,.insights.pop .box,.learn-body,.quiz-res{animation:none}
   .glyphs{display:none}
   .reveal{opacity:1;transform:none;transition:none}
@@ -408,6 +437,28 @@ details.learn[open] summary::after{transform:rotate(90deg)}
 </style>
 </head>
 <body>
+<svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute">
+<symbol id="s-lantern" viewBox="0 0 100 104"><path d="M50 0v14" stroke="#8a5a00" stroke-width="3"/> <rect x="36" y="13" width="28" height="8" rx="2" fill="#f2b705"/> <ellipse cx="50" cy="48" rx="32" ry="28" fill="#d7192d"/> <ellipse cx="50" cy="48" rx="17" ry="28" fill="none" stroke="#a50f20" stroke-width="2.5"/> <path d="M50 20v56M19 40h62M19 56h62" stroke="#a50f20" stroke-width="2" opacity=".55"/> <ellipse cx="34" cy="40" rx="6" ry="13" fill="#fff" opacity=".2"/> <text x="50" y="57" font-size="24" font-weight="700" text-anchor="middle" fill="#ffd35a" font-family="'Songti SC','Noto Serif SC',serif">福</text> <rect x="36" y="74" width="28" height="8" rx="2" fill="#f2b705"/> <path d="M50 82v8" stroke="#f2b705" stroke-width="3"/> <path d="M43 90h14l3 13H40z" fill="#f2b705"/></symbol>
+<symbol id="s-temple" viewBox="0 0 120 100"><rect x="6" y="88" width="108" height="9" rx="2" fill="#8b3a1f"/> <rect x="28" y="58" width="64" height="31" fill="#c8102e"/> <path d="M52 89V74a8 8 0 0 1 16 0v15z" fill="#5c0b12"/> <path d="M36 64v24M84 64v24" stroke="#f2b705" stroke-width="3"/> <rect x="28" y="58" width="64" height="4" fill="#f2b705"/> <path d="M4 62q22-4 32-16h48q10 12 32 16q-12-1-18 1H22q-6-2-18-1z" fill="#14745f"/> <rect x="40" y="31" width="40" height="16" fill="#c8102e"/> <rect x="54" y="35" width="12" height="8" fill="#f2b705"/> <path d="M18 34q22-3 30-15h24q8 12 30 15q-10-1-16 1H34q-6-2-16-1z" fill="#14745f"/> <path d="M60 4v15" stroke="#f2b705" stroke-width="3"/> <circle cx="60" cy="6" r="4" fill="#f2b705"/></symbol>
+<symbol id="s-dragon" viewBox="0 0 176 100"><path d="M14 70q6-10 16-12" stroke="#f2b705" stroke-width="6" stroke-linecap="round" fill="none"/> <path d="M24 64C40 22 62 22 76 54S112 88 128 48" stroke="#d7192d" stroke-width="18" stroke-linecap="round" fill="none"/> <path d="M24 64C40 22 62 22 76 54S112 88 128 48" stroke="#f2b705" stroke-width="5" stroke-dasharray="3 7" stroke-linecap="round" fill="none"/> <path d="M44 34l-4-12 10 8zM62 34l2-13 6 11zM96 76l-2 12 9-8zM112 72l5 11 3-12z" fill="#f2b705"/> <path d="M126 40l-6-12 12 6zM132 34l-2-14 10 10z" fill="#f2b705"/> <ellipse cx="140" cy="42" rx="18" ry="13" fill="#d7192d"/> <ellipse cx="157" cy="47" rx="11" ry="8" fill="#d7192d"/> <path d="M146 48q8 6 20 2" stroke="#8c0a18" stroke-width="2" fill="none"/> <circle cx="141" cy="37" r="5" fill="#fff"/><circle cx="142" cy="37" r="2.4" fill="#1d1a22"/> <path d="M132 30q-6-14-16-16M142 28q2-14-6-20" stroke="#f2b705" stroke-width="3.5" stroke-linecap="round" fill="none"/> <path d="M163 50q10 6 10 18M160 52q4 10-2 18" stroke="#f2b705" stroke-width="2.5" stroke-linecap="round" fill="none"/> <path d="M58 66l-4 12M66 64l2 12M104 64l-2 12" stroke="#d7192d" stroke-width="5" stroke-linecap="round"/></symbol>
+<symbol id="s-cloud" viewBox="0 0 100 50"><path d="M8 42a14 14 0 0 1 18-18a18 18 0 0 1 32-4a14 14 0 0 1 24 8a10 10 0 0 1 10 14z" fill="#f2b705"/> <path d="M30 34a7 7 0 1 1 10-6M58 30a6 6 0 1 1 9 4" stroke="#c98a00" stroke-width="2.5" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="s-flagzh" viewBox="0 0 90 60"><rect width="90" height="60" rx="3" fill="#de2910"/> <polygon points="15.0,6.0 17.0,12.2 23.6,12.2 18.3,16.1 20.3,22.3 15.0,18.4 9.7,22.3 11.7,16.1 6.4,12.2 13.0,12.2" fill="#ffde00"/> <polygon points="31.9,3.7 31.1,5.7 32.8,7.1 30.6,7.0 29.8,9.0 29.3,6.9 27.1,6.7 28.9,5.6 28.4,3.5 30.1,4.9" fill="#ffde00"/> <polygon points="38.6,10.5 37.1,12.1 38.2,14.0 36.2,13.1 34.8,14.7 35.0,12.6 33.0,11.7 35.1,11.2 35.4,9.1 36.5,11.0" fill="#ffde00"/> <polygon points="39.0,21.0 36.9,21.7 36.9,23.9 35.6,22.1 33.6,22.8 34.9,21.0 33.6,19.2 35.6,19.9 36.9,18.1 36.9,20.3" fill="#ffde00"/> <polygon points="32.8,28.0 30.6,28.0 29.9,30.0 29.3,27.9 27.1,27.8 28.9,26.6 28.3,24.5 30.0,25.9 31.8,24.6 31.1,26.7" fill="#ffde00"/></symbol>
+<symbol id="s-eiffel" viewBox="0 0 80 160"><path d="M40 2v18" stroke="#4d3f33" stroke-width="3"/> <rect x="33" y="18" width="14" height="5" rx="1" fill="#4d3f33"/> <path d="M35 23h10l4 42H31z" fill="#6b5847"/> <path d="M37 30l6 8m0-8l-6 8m-1 6l8 9m0-9l-8 9" stroke="#a48a6f" stroke-width="1.2"/> <rect x="24" y="64" width="32" height="6" rx="1" fill="#4d3f33"/> <path d="M27 70h26l8 34H19z" fill="#6b5847"/> <rect x="12" y="102" width="56" height="7" rx="1" fill="#4d3f33"/> <path d="M15 109h50l11 49H58q-4-24-18-28q-14 4-18 28H4z" fill="#6b5847"/> <path d="M25 78l30 20M55 78L25 98" stroke="#a48a6f" stroke-width="1.2"/> <path d="M58 70l-4 2" stroke="#e1323f" stroke-width="3"/></symbol>
+<symbol id="s-baguette" viewBox="0 0 150 46"><rect x="4" y="10" width="142" height="26" rx="13" fill="#d9974a" transform="rotate(-8 75 23)"/> <rect x="8" y="20" width="134" height="14" rx="7" fill="#b9762f" opacity=".45" transform="rotate(-8 75 23)"/> <path d="M28 26l12-10M54 22l12-10M80 18l12-10M106 14l12-10" stroke="#f6d39a" stroke-width="4" stroke-linecap="round" transform="translate(0 6)"/></symbol>
+<symbol id="s-wine" viewBox="0 0 80 124"><rect x="16" y="2" width="10" height="7" rx="1" fill="#c48a4a"/> <path d="M15 9h12v26q10 6 10 18v64a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5V53q0-12 10-18z" fill="#4a1426"/> <rect x="8" y="66" width="26" height="28" rx="2" fill="#f4ead6"/> <path d="M12 74h18M12 80h12" stroke="#8c1c3c" stroke-width="2"/> <path d="M46 58h30q0 30-15 31q-15-1-15-31z" fill="#ffffff" opacity=".55" stroke="#9aa3b5" stroke-width="1.5"/> <path d="M47 70h28q-2 18-14 19q-12-1-14-19z" fill="#8c1c3c"/> <path d="M61 89v24" stroke="#9aa3b5" stroke-width="2.5"/> <ellipse cx="61" cy="115" rx="12" ry="3.5" fill="#9aa3b5"/></symbol>
+<symbol id="s-cheese" viewBox="0 0 104 72"><path d="M6 32L86 10l12 22z" fill="#ffe07a"/> <rect x="6" y="32" width="92" height="34" rx="2" fill="#f6c33b"/> <ellipse cx="26" cy="48" rx="7" ry="6" fill="#e3a51f"/><ellipse cx="54" cy="56" rx="5" ry="4" fill="#e3a51f"/> <ellipse cx="74" cy="44" rx="8" ry="6" fill="#e3a51f"/><ellipse cx="88" cy="58" rx="4" ry="3" fill="#e3a51f"/> <ellipse cx="58" cy="24" rx="5" ry="2.5" fill="#e3a51f"/></symbol>
+<symbol id="s-croissant" viewBox="0 0 110 64"><path d="M6 50Q16 8 55 8Q94 8 104 50Q94 44 86 50Q74 28 55 28Q36 28 24 50Q16 44 6 50z" fill="#e8a24c"/> <path d="M6 50Q10 36 18 28L26 46Q16 44 6 50z" fill="#c97f30"/><path d="M104 50Q100 36 92 28L84 46Q94 44 104 50z" fill="#c97f30"/> <path d="M22 22Q30 30 32 40M40 12Q44 22 44 30M55 8V28M70 12Q66 22 66 30M88 22Q80 30 78 40" stroke="#b8692a" stroke-width="2.5" fill="none" stroke-linecap="round"/> <path d="M30 16Q44 10 55 10" stroke="#f6c47c" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="s-flagfr" viewBox="0 0 90 60"><rect width="30" height="60" fill="#0055a4"/><rect x="30" width="30" height="60" fill="#ffffff"/><rect x="60" width="30" height="60" fill="#ef4135"/></symbol>
+<symbol id="s-beret" viewBox="0 0 100 54"><path d="M50 4v8" stroke="#1d1a22" stroke-width="5" stroke-linecap="round"/> <ellipse cx="50" cy="30" rx="46" ry="20" fill="#1d1a22"/> <ellipse cx="46" cy="24" rx="22" ry="6" fill="#3a3540"/> <path d="M12 40q38 16 76 0" stroke="#e1323f" stroke-width="4" fill="none"/></symbol>
+<symbol id="s-crown" viewBox="0 0 100 82"><path d="M12 60V22l20 20 18-28 18 28 20-20v38z" fill="#f2c230"/> <rect x="10" y="58" width="80" height="16" rx="4" fill="#d9a017"/> <circle cx="30" cy="66" r="4.5" fill="#c8102e"/><circle cx="50" cy="66" r="5" fill="#1d3c8f"/><circle cx="70" cy="66" r="4.5" fill="#1f9d55"/> <circle cx="12" cy="20" r="5" fill="#f2c230"/><circle cx="88" cy="20" r="5" fill="#f2c230"/> <path d="M50 4v12M44 9h12" stroke="#d9a017" stroke-width="4" stroke-linecap="round"/></symbol>
+<symbol id="s-corgi" viewBox="0 0 128 96"><path d="M106 46q14-6 14 6" stroke="#e8a04c" stroke-width="7" stroke-linecap="round" fill="none"/> <ellipse cx="72" cy="58" rx="40" ry="20" fill="#e8a04c"/> <ellipse cx="68" cy="68" rx="26" ry="9" fill="#fffaf2"/> <rect x="40" y="68" width="10" height="20" rx="4" fill="#e8a04c"/><rect x="56" y="70" width="10" height="18" rx="4" fill="#e8a04c"/> <rect x="86" y="68" width="10" height="20" rx="4" fill="#e8a04c"/><rect x="100" y="66" width="10" height="20" rx="4" fill="#e8a04c"/> <path d="M40 86h10M56 86h10M86 86h10M100 84h10" stroke="#fffaf2" stroke-width="5" stroke-linecap="round"/> <path d="M16 30L20 6l13 20zM34 26l12-20 2 24z" fill="#e8a04c"/> <path d="M20 26l2-12 6 10zM38 24l7-11v13z" fill="#f6c99a"/> <circle cx="32" cy="42" r="18" fill="#e8a04c"/> <path d="M32 30v14" stroke="#fffaf2" stroke-width="5" stroke-linecap="round"/> <ellipse cx="24" cy="52" rx="12" ry="8" fill="#fffaf2"/> <circle cx="25" cy="40" r="2.8" fill="#2a1d12"/><circle cx="39" cy="40" r="2.8" fill="#2a1d12"/> <ellipse cx="17" cy="49" rx="4" ry="3" fill="#2a1d12"/> <path d="M20 56q3 6 7 0" fill="#e85a6b"/> <path d="M24 8l4 7 4-9 4 9 4-7v10H24z" fill="#f2c230"/></symbol>
+<symbol id="s-guard" viewBox="0 0 64 150"><rect x="14" y="2" width="36" height="50" rx="18" fill="#1d1a22"/> <rect x="20" y="44" width="24" height="18" rx="4" fill="#f2c9a0"/> <path d="M20 52q12 14 24 0" stroke="#f2c230" stroke-width="2.5" fill="none"/> <circle cx="27" cy="51" r="1.6" fill="#1d1a22"/><circle cx="37" cy="51" r="1.6" fill="#1d1a22"/> <rect x="12" y="62" width="40" height="46" rx="7" fill="#c8102e"/> <rect x="4" y="64" width="10" height="38" rx="5" fill="#c8102e"/><rect x="50" y="64" width="10" height="38" rx="5" fill="#c8102e"/> <rect x="12" y="90" width="40" height="6" fill="#ffffff"/> <circle cx="32" cy="70" r="2" fill="#f2c230"/><circle cx="32" cy="78" r="2" fill="#f2c230"/><circle cx="32" cy="86" r="2" fill="#f2c230"/> <rect x="16" y="106" width="13" height="38" rx="3" fill="#1d1a22"/><rect x="35" y="106" width="13" height="38" rx="3" fill="#1d1a22"/> <path d="M28 106v38M47 106v38" stroke="#c8102e" stroke-width="2"/> <rect x="13" y="142" width="18" height="6" rx="3" fill="#1d1a22"/><rect x="33" y="142" width="18" height="6" rx="3" fill="#1d1a22"/></symbol>
+<symbol id="s-phonebox" viewBox="0 0 60 128"><path d="M4 20q26-18 52 0z" fill="#c8102e"/> <rect x="6" y="18" width="48" height="104" rx="3" fill="#c8102e"/> <rect x="11" y="23" width="38" height="8" rx="1" fill="#1d1a22"/> <text x="30" y="29.5" font-size="5.6" font-weight="700" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif">TELEPHONE</text> <rect x="12" y="36" width="36" height="56" fill="#dfeaf5"/> <path d="M24 36v56M36 36v56M12 50h36M12 64h36M12 78h36" stroke="#c8102e" stroke-width="2.5"/> <rect x="2" y="120" width="56" height="7" rx="1" fill="#9e0b23"/></symbol>
+<symbol id="s-bus" viewBox="0 0 160 96"><rect x="4" y="6" width="152" height="72" rx="10" fill="#c8102e"/> <rect x="12" y="14" width="136" height="20" rx="3" fill="#dfeaf5"/> <path d="M46 14v20M80 14v20M114 14v20" stroke="#c8102e" stroke-width="4"/> <rect x="4" y="40" width="152" height="4" fill="#fdf3e1"/> <rect x="12" y="50" width="96" height="16" rx="3" fill="#dfeaf5"/> <path d="M44 50v16M76 50v16" stroke="#c8102e" stroke-width="4"/> <rect x="116" y="48" width="18" height="30" rx="2" fill="#1d1a22" opacity=".85"/> <circle cx="36" cy="80" r="11" fill="#1d1a22"/><circle cx="36" cy="80" r="4" fill="#bdbdbd"/> <circle cx="126" cy="80" r="11" fill="#1d1a22"/><circle cx="126" cy="80" r="4" fill="#bdbdbd"/></symbol>
+<symbol id="s-bigben" viewBox="0 0 60 164"><path d="M30 2L16 46h28z" fill="#5d4b33"/> <rect x="14" y="44" width="32" height="10" fill="#8a6c45"/> <rect x="12" y="54" width="36" height="34" fill="#c9a46a"/> <circle cx="30" cy="71" r="12" fill="#fffdf6" stroke="#5d4b33" stroke-width="2"/> <path d="M30 71V62M30 71l6 3" stroke="#1d1a22" stroke-width="2" stroke-linecap="round"/> <rect x="14" y="88" width="32" height="72" fill="#c9a46a"/> <path d="M22 94v62M30 94v62M38 94v62" stroke="#9e7d4c" stroke-width="2"/> <rect x="10" y="156" width="40" height="7" fill="#8a6c45"/></symbol>
+<symbol id="s-teacup" viewBox="0 0 100 74"><path d="M38 18q-4-4 0-8t0-9M50 18q-4-4 0-8t0-9" stroke="#9aa3b5" stroke-width="2.5" fill="none" stroke-linecap="round"/> <ellipse cx="46" cy="64" rx="40" ry="8" fill="#ffffff" stroke="#1d3c8f" stroke-width="2"/> <path d="M12 22h68q-2 34-34 38q-32-4-34-38z" fill="#ffffff" stroke="#1d3c8f" stroke-width="2.5"/> <path d="M14 30h64" stroke="#1d3c8f" stroke-width="3"/> <path d="M30 40l4 4 4-4 4 4 4-4 4 4 4-4 4 4" stroke="#c8102e" stroke-width="2" fill="none"/> <path d="M79 28q16 0 12 14q-3 8-14 8" stroke="#1d3c8f" stroke-width="4" fill="none"/></symbol>
+<symbol id="s-flaguk" viewBox="0 0 90 60"><clipPath id="ukclip"><rect width="90" height="60" rx="3"/></clipPath> <g clip-path="url(#ukclip)"> <rect width="90" height="60" fill="#012169"/> <path d="M0 0L90 60M90 0L0 60" stroke="#ffffff" stroke-width="12"/> <path d="M0 0L90 60M90 0L0 60" stroke="#c8102e" stroke-width="4"/> <path d="M45 0v60M0 30h90" stroke="#ffffff" stroke-width="18"/> <path d="M45 0v60M0 30h90" stroke="#c8102e" stroke-width="10"/> </g></symbol>
+</svg>
 <div class="bgfx" aria-hidden="true"><div class="pattern"></div><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="glyphs" id="glyphs"></div></div>
 
 <header class="nav">
@@ -431,6 +482,7 @@ details.learn[open] summary::after{transform:rotate(90deg)}
 
 <main id="top">
   <section class="hero wrap">
+    <div class="hero-art" aria-hidden="true"><div class="bunting" id="bunting"></div><svg class="stk side l" data-for="zh" viewBox="0 0 120 100" style="--h:120px;--r:-6deg"><use href="#s-temple"/></svg><svg class="stk side r" data-for="zh" viewBox="0 0 176 100" style="--h:104px;--r:4deg"><use href="#s-dragon"/></svg><svg class="stk side l" data-for="fr" viewBox="0 0 80 160" style="--h:170px;--r:-4deg"><use href="#s-eiffel"/></svg><svg class="stk side r" data-for="fr" viewBox="0 0 80 124" style="--h:132px;--r:6deg"><use href="#s-wine"/></svg><svg class="stk side l" data-for="en" viewBox="0 0 64 150" style="--h:156px;--r:-3deg"><use href="#s-guard"/></svg><svg class="stk side r" data-for="en" viewBox="0 0 128 96" style="--h:104px;--r:5deg"><use href="#s-corgi"/></svg></div>
     <div class="hero-logo" aria-hidden="true">Tran<span class="zmark">Z</span>lator</div>
     <p class="eyebrow">Français · English · 中文</p>
     <h1>Translate the vibe, not just the words.</h1>
@@ -585,6 +637,7 @@ details.learn[open] summary::after{transform:rotate(90deg)}
       <div class="v-row" role="row"><div role="cell">no cap</div><div role="cell" class="v-lit" lang="fr">pas de casquette</div><div role="cell" class="v-ok" lang="fr">sans mentir</div></div>
     </div>
   </section>
+  <div class="scene wrap" aria-hidden="true"><svg class="stk" data-for="zh" viewBox="0 0 100 104" style="--h:118px;--r:-5deg"><use href="#s-lantern"/></svg><svg class="stk" data-for="zh" viewBox="0 0 90 60" style="--h:70px;--r:4deg"><use href="#s-flagzh"/></svg><svg class="stk" data-for="zh" viewBox="0 0 100 50" style="--h:56px;--r:0deg"><use href="#s-cloud"/></svg><svg class="stk" data-for="zh" viewBox="0 0 100 104" style="--h:92px;--r:6deg"><use href="#s-lantern"/></svg><svg class="stk" data-for="zh" viewBox="0 0 120 100" style="--h:104px;--r:-2deg"><use href="#s-temple"/></svg><svg class="stk" data-for="fr" viewBox="0 0 150 46" style="--h:48px;--r:-10deg"><use href="#s-baguette"/></svg><svg class="stk" data-for="fr" viewBox="0 0 104 72" style="--h:76px;--r:4deg"><use href="#s-cheese"/></svg><svg class="stk" data-for="fr" viewBox="0 0 110 64" style="--h:62px;--r:-4deg"><use href="#s-croissant"/></svg><svg class="stk" data-for="fr" viewBox="0 0 100 54" style="--h:58px;--r:6deg"><use href="#s-beret"/></svg><svg class="stk" data-for="fr" viewBox="0 0 90 60" style="--h:64px;--r:-5deg"><use href="#s-flagfr"/></svg><svg class="stk" data-for="en" viewBox="0 0 60 164" style="--h:170px;--r:0deg"><use href="#s-bigben"/></svg><svg class="stk" data-for="en" viewBox="0 0 160 96" style="--h:92px;--r:-2deg"><use href="#s-bus"/></svg><svg class="stk" data-for="en" viewBox="0 0 60 128" style="--h:126px;--r:3deg"><use href="#s-phonebox"/></svg><svg class="stk" data-for="en" viewBox="0 0 100 74" style="--h:64px;--r:-4deg"><use href="#s-teacup"/></svg><svg class="stk" data-for="en" viewBox="0 0 100 82" style="--h:64px;--r:8deg"><use href="#s-crown"/></svg><svg class="stk" data-for="en" viewBox="0 0 90 60" style="--h:58px;--r:-6deg"><use href="#s-flaguk"/></svg></div>
 </main>
 
 <footer>
@@ -1273,9 +1326,9 @@ function learnBlock(s, i, entry){
 
 /* ---------- Tranzlator: one theme per language ---------- */
 var VIBES = {en:["lol", "no cap", "fr", "slay", "ngl", "bet", "delulu", "it's giving"], fr:["mdr", "tkt", "wesh", "jsp", "askip", "frr", "la dalle", "osef"], zh:["yyds", "111", "xswl", "摆烂", "绝绝子", "233", "awsl", "躺平"]};
-var VIBE_COLOR = {en:"#7c3aed", fr:"#2346d8", zh:"#d7192d"};
-function setVibe(lang){
-  if(!VIBES[lang]) lang = "en";
+var VIBE_COLOR = {en:"#1d3c8f", fr:"#1f4fbf", zh:"#c8102e"};
+function setVibe(){
+  var lang = VIBES[state.ui] ? state.ui : "en";
   var root = document.documentElement;
   if(root.getAttribute("data-vibe") === lang) return;
   root.setAttribute("data-vibe", lang);
@@ -1283,8 +1336,22 @@ function setVibe(lang){
   if(g) g.innerHTML = VIBES[lang].map(function(w, i){
     return '<span style="--x:' + ((i * 12.3 + 3) % 96) + "%;--s:" + (18 + (i % 3) * 12) + "px;--d:" + (19 + (i % 4) * 5) + "s;--dl:" + (-i * 3.4) + "s;--r:" + (i % 2 ? -12 : 10) + 'deg">' + esc(w) + "</span>";
   }).join("");
+  var b = document.getElementById("bunting"); if(b) b.innerHTML = buntingSVG(lang);
   Array.prototype.forEach.call(document.querySelectorAll(".zmark"), function(z){ z.classList.remove("zbounce"); void z.offsetWidth; z.classList.add("zbounce"); });
   var mc = document.querySelector('meta[name="theme-color"]'); if(mc) mc.setAttribute("content", VIBE_COLOR[lang]);
+}
+/* A garland across the top of the page: paper lanterns, tricolour pennants or little Union Jacks. */
+function buntingSVG(lang){
+  var n = 17, h = '<path d="M0 6Q600 52 1200 6" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".4"/>';
+  for(var i = 0; i < n; i++){
+    var x = Math.round(30 + i * (1140 / (n - 1))), t = x / 1200, y = Math.round(6 + 92 * t * (1 - t));
+    h += '<g class="sw" style="transform-origin:' + x + "px " + y + "px;--dl:" + (-(i % 4) * 0.8) + 's">';
+    if(lang === "zh") h += '<use href="#s-lantern" x="' + (x - 14) + '" y="' + (y - 1) + '" width="28" height="30"/>';
+    else if(lang === "fr") h += '<path d="M' + (x - 17) + " " + y + "H" + (x + 17) + "L" + x + " " + (y + 34) + 'Z" fill="' + ["#0055a4", "#ffffff", "#ef4135"][i % 3] + '" stroke="rgba(0,0,0,.1)"/>';
+    else h += '<use href="#s-flaguk" x="' + (x - 18) + '" y="' + y + '" width="36" height="24"/>';
+    h += "</g>";
+  }
+  return '<svg viewBox="0 0 1200 72" preserveAspectRatio="xMidYMin slice">' + h + "</svg>";
 }
 document.addEventListener("animationend", function(e){ if(e.animationName === "zpop") e.target.classList.remove("zbounce"); });
 function replay(node, cls){ node.classList.remove(cls); void node.offsetWidth; node.classList.add(cls); }
@@ -1341,7 +1408,7 @@ function show(entry){
   if(r.irony) h += '<p class="irony"><b>' + esc(t("ironic")) + "</b>" + esc(r.irony) + "</p>";
   el.out.classList.remove("stale");
   el.out.innerHTML = h;
-  setVibe(entry.to);
+  setVibe();
   replay(el.out, "pop");
   renderTag();
   el.speak.hidden = !tts;
@@ -1519,6 +1586,7 @@ function applyLang(){
   var sum = $("details.ctx summary"); if(sum) sum.innerHTML = esc(t("ctxAdd")) + " <small>" + esc(t("ctxOpt")) + "</small>";
   var team = $("footer p:nth-child(3)"); if(team) team.textContent = t("footTeam") + TEAM;
   el.go.textContent = t(busy ? "going" : "go");
+  setVibe();
   renderMode(); renderGloss(); renderLib();
   if(cur && cur.example && state.example){ show(exampleEntry(state.example, cur.mode)); }
   else if(cur){ show(cur); }
@@ -1919,7 +1987,7 @@ function loadDefaults(){
   if(!d || d.v !== DEFAULTS_V || !LANGS[d.to] || !MODE_RULE[d.mode] || !AUD[d.aud]) return false;
   state.to = d.to; state.mode = d.mode; state.aud = d.aud;
   if(state.from === state.to){ state.from = "auto"; el.from.value = "auto"; }
-  el.to.value = state.to; renderMode(); setRadio(el.aud, "data-aud", state.aud); setVibe(state.to);
+  el.to.value = state.to; renderMode(); setRadio(el.aud, "data-aud", state.aud); setVibe();
   return true;
 }
 
@@ -1977,11 +2045,11 @@ el.aud.addEventListener("click", function(e){
 });
 el.from.addEventListener("change", function(){
   state.from = el.from.value;
-  if(state.from === state.to){ state.to = state.from === "en" ? "fr" : "en"; el.to.value = state.to; setVibe(state.to); }
+  if(state.from === state.to){ state.to = state.from === "en" ? "fr" : "en"; el.to.value = state.to; setVibe(); }
   rerunIfShown();
 });
 el.to.addEventListener("change", function(){
-  state.to = el.to.value; setVibe(state.to);
+  state.to = el.to.value; setVibe();
   if(state.from === state.to){ state.from = "auto"; el.from.value = "auto"; }
   rerunIfShown();
 });
@@ -1991,7 +2059,7 @@ el.swap.addEventListener("click", function(){
   state.from = state.to; state.to = src;
   el.from.value = state.from; el.to.value = state.to;
   if(carry){ el.src.value = carry; updateCount(); }
-  setVibe(state.to);
+  setVibe();
   resetOut("pressGo");
 });
 el.ui.addEventListener("change", function(){
@@ -2141,7 +2209,7 @@ function linkText(){
   try{ var q = new URLSearchParams(location.search); return String(q.get("text") || q.get("q") || "").trim().slice(0, 1500); }catch(e){ return ""; }
 }
 function start(data){
-  setVibe(state.to);
+  setVibe();
   if("IntersectionObserver" in window){
     var io = new IntersectionObserver(function(list){ list.forEach(function(x){ if(x.isIntersecting){ x.target.classList.add("in"); io.unobserve(x.target); } }); }, {threshold:0.12});
     Array.prototype.forEach.call(document.querySelectorAll("section.block .block-head, .tabs, .lib, .g-tools, .gloss, .step, .versus"), function(n){ n.classList.add("reveal"); io.observe(n); });
