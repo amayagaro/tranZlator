@@ -105,7 +105,7 @@ Entries were cross-checked against Wiktionary (*Chinese internet slang*), the CH
 | **Credentials** | Model access lives in the Worker (binding or secret), never in the page |
 | **Origin allowlist** | Only `ALLOWED_ORIGIN` is served; other origins get `403` |
 | **Prompt allowlist** | Prompts must start with one of the site's three templates (translation, review, replies) and stay under 12,000 characters, so the Worker is not an open AI endpoint. The templates still start with *"You are the translation engine of SameVibe"* (the project's former name): renaming them in the page alone would make the Worker refuse every request |
-| **Output budget per tier** | `quick` 700 tokens · `full` 2,500 · `check` 900 · `replies` 900. The tier comes from the prompt itself; the page can only ask for the smaller `quick` budget |
+| **Output budget per tier** | `quick` 1,500 tokens · `full` 3,500 · `check` 1,200 · `replies` 1,500 (ceilings: only the tokens actually written are charged). The tier comes from the prompt itself; the page can only ask for the smaller `quick` budget |
 | **Shared cache** | Key: SHA-256 of model + tier + prompt, in KV for 7 days. Only complete, valid JSON answers are stored, and only for prompts with no context. Hits skip the rate limit and the quota |
 | **Per-user rate limit** | 12 model calls per minute per browser (`RATE_PER_MIN`), 120 per IP so that a class on one campus Wi-Fi is not blocked. Review calls and cache hits are not counted |
 | **Logging** | One JSON line per request: `{"sv":"req", tier, cache, status, ms, in_tok, out_tok, neurons}` in Workers Logs |

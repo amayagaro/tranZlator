@@ -12,8 +12,8 @@ flowchart TD
     A["Message"] --> B{"Single glossary term,<br/>or already answered in this tab?"}
     B -- yes --> I["⚡ Instant answer<br/>no AI call"]
     B -- no --> R{"Router in the page<br/>plain rules, no AI"}
-    R -- "short and simple" --> Q["Quick prompt<br/>key slang only · 700 tokens max"]
-    R -- "Explain mode, context,<br/>unknown abbreviation, > 120 characters" --> F["Full prompt<br/>full analysis · 2,500 tokens max"]
+    R -- "short and simple" --> Q["Quick prompt<br/>key slang only · 1,500 tokens max"]
+    R -- "Explain mode, context,<br/>unknown abbreviation, > 120 characters" --> F["Full prompt<br/>full analysis · 3,500 tokens max"]
     R -- "hard case" --> H["Full prompt<br/>+ review"]
     Q --> W{"Worker: same message<br/>already translated?"}
     F --> W

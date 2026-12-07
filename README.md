@@ -6,16 +6,16 @@
 
 A slang-aware translator for international students who text in French, English and Chinese.
 
-<sub>Formerly SameVibe, hence the repository name.</sub>
+<sub>Formerly SameVibe.</sub>
 
-[![Live demo](https://img.shields.io/badge/demo-live-7c3aed?style=flat-square)](https://amayagaro.github.io/SameVibe-translator/)
+[![Live demo](https://img.shields.io/badge/demo-live-7c3aed?style=flat-square)](https://amayagaro.github.io/tranZlator/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-1c1c1f?style=flat-square)](LICENSE)
 [![Tests](https://img.shields.io/badge/tests-55%20passing-1f9d55?style=flat-square)](docs/testing.md)
 ![Vanilla JS](https://img.shields.io/badge/vanilla-JavaScript-f7df1e?style=flat-square&logo=javascript&logoColor=black)
 ![Cloudflare Workers AI](https://img.shields.io/badge/Cloudflare-Workers%20AI-f38020?style=flat-square&logo=cloudflare&logoColor=white)
 ![Running cost](https://img.shields.io/badge/running%20cost-%240-1f9d55?style=flat-square)
 
-[**Live demo**](https://amayagaro.github.io/SameVibe-translator/) · [Features](#features) · [How it works](#how-it-works) · [Getting started](#getting-started) · [Docs](#documentation)
+[**Live demo**](https://amayagaro.github.io/tranZlator/) · [Features](#features) · [How it works](#how-it-works) · [Getting started](#getting-started) · [Docs](#documentation)
 
 <br>
 

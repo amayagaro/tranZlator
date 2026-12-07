@@ -30,8 +30,10 @@ const MASKED = /\[(phone|email|link|mention|wechat) \d+\]/;   // placeholders th
 // Workers AI price of GLM-4.7-Flash, in neurons per token (5,500 per million in, 36,400 per million out).
 const NEURONS_IN = 5500 / 1e6, NEURONS_OUT = 36400 / 1e6;
 
-// Output budget of each tier, in tokens.
-const TIERS = { quick: 700, full: 2500, check: 900, replies: 900 };
+// Output budget of each tier, in tokens. A budget is a ceiling, not a cost: only the tokens the model
+// actually writes are charged. The final prompt asks for more per answer (usage, fit ratings, irony),
+// and 700 tokens cut quick answers short, so every tier has headroom.
+const TIERS = { quick: 1500, full: 3500, check: 1200, replies: 1500 };
 // Only the prompts the website builds are accepted, so the proxy is not an open AI endpoint.
 const PREFIXES = [
   ["You are the translation engine of SameVibe", "full"],
